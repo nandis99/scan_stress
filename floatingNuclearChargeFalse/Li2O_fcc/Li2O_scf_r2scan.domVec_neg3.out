@@ -1,0 +1,3595 @@
+==========================================================================================================
+==========================================================================================================
+			Welcome to the Open Source program DFT-FE version	1.1.0-pre		        
+This is a C++ code for materials modeling from first principles using Kohn-Sham density functional theory.
+This is a real-space code for periodic, semi-periodic and non-periodic pseudopotential
+and all-electron calculations, and is based on adaptive finite-element discretization.
+For further details, and citing, please refer to our website: https://sites.google.com/umich.edu/dftfe
+==========================================================================================================
+ DFT-FE Mentors and Development leads (alphabetically) :									
+														
+ Sambit Das               - University of Michigan, USA
+ Vikram Gavini            - University of Michigan, USA
+ Phani Motamarri          - Indian Institute of Science, India
+ (A complete list of the many authors that have contributed to DFT-FE can be found in the authors file)
+==========================================================================================================
+ 	     Copyright (c) 2017-2025 The Regents of the University of Michigan and DFT-FE authors         
+ 			DFT-FE is published under [LGPL v2.1 or newer] 				
+==========================================================================================================
+==========================================================================================================
+ DFT-FE branch: scanStress, commit: 643d5363eb861ab6ae3f576edf049b9a74aa87d8
+ compiled with GPU support, using CUDA, with OpenMP support, with 64 bit integers, and with HIGHERQUAD_PSP
+==========================================================================================================
+set RESTART        = false
+set RESTART FOLDER = restartFolder
+set SOLVER MODE    = GS
+set USE GPU        = true
+set VERBOSITY      = 4
+subsection NEB
+  set ALLOW IMAGE FREEZING             = false
+  set BFGS STEP METHOD                 = QN
+  set ION RELAX FLAGS FILE             = 
+  set LBFGS HISTORY                    = 5
+  set MAXIMUM ION UPDATE STEP          = 0.5
+  set MAXIMUM NUMBER OF NEB ITERATIONS = 100
+  set MAXIMUM SPRING CONSTANT          = 5e-3
+  set MAX LINE SEARCH ITER             = 5
+  set MINIMUM SPRING CONSTANT          = 2e-3
+  set NEB COORDINATES FILE             = 
+  set NEB DOMAIN VECTORS FILE          = 
+  set NEB OPT SOLVER                   = LBFGS
+  set NUMBER OF IMAGES                 = 7
+  set PATH THRESHOLD                   = 5e-4
+end
+set KEEP SCRATCH FOLDER                             = false
+set MEM OPT MODE                                    = true
+set REPRODUCIBLE OUTPUT                             = false
+set WRITE STRUCTURE ENERGY FORCES DATA POST PROCESS = false
+subsection Boundary conditions
+  set CONSTRAINTS FROM SERIAL DOFHANDLER = false
+  set CONSTRAINTS PARALLEL CHECK         = false
+  set FLOATING NUCLEAR CHARGES           = false
+  set MULTIPOLE BOUNDARY CONDITIONS      = false
+  set PERIODIC1                          = true
+  set PERIODIC2                          = true
+  set PERIODIC3                          = true
+  set POINT WISE DIRICHLET CONSTRAINT    = false
+  set SELF POTENTIAL RADIUS              = 0.0
+  set SMEARED NUCLEAR CHARGES            = true
+end
+subsection Brillouin zone k point sampling options
+  set USE GROUP SYMMETRY         = false
+  set USE TIME REVERSAL SYMMETRY = false
+  set kPOINT RULE FILE           = 
+  subsection Monkhorst-Pack (MP) grid generation
+    set SAMPLING POINTS 1 = 1
+    set SAMPLING POINTS 2 = 1
+    set SAMPLING POINTS 3 = 1
+    set SAMPLING SHIFT 1  = 1
+    set SAMPLING SHIFT 2  = 1
+    set SAMPLING SHIFT 3  = 1
+  end
+end
+subsection DFT functional parameters
+  set AUX BASIS DATA                                    = 
+  set AUX BASIS TYPE                                    = FE
+  set EXCHANGE CORRELATION TYPE                         = MGGA-R2SCAN
+  set MODEL XC INPUT FILE                               = 
+  set NET CHARGE                                        = 0.0
+  set PSEUDOPOTENTIAL CALCULATION                       = true
+  set PSEUDOPOTENTIAL FILE NAMES LIST                   = pseudo.inp
+  set PSEUDO TESTS FLAG                                 = false
+  set PSP CUTOFF IMAGE CHARGES                          = 15.0
+  set SPIN POLARIZATION                                 = 0
+  set TOTAL MAGNETIZATION                               = 0.0
+  set USE ATOMIC MAGNETIZATION GUESS FOR CONSTRAINT MAG = false
+  subsection CONFINING POTENTIAL parameters
+    set APPLY CONFINING POTENTIAL = false
+    set C PARAM                   = 1.0
+    set INNER RADIUS              = 17.0
+    set OUTER RADIUS              = 20.0
+    set W PARAM                   = 1.0
+  end
+  subsection Dispersion Correction
+    set CN CUTOFF                  = 40.0
+    set D3 ATM                     = false
+    set D3 DAMPING TYPE            = 3
+    set D4 MBD                     = false
+    set DAMPING PARAMETERS FILE    = 
+    set DISPERSION CORRECTION TYPE = 0
+    set THREE BODY CUTOFF          = 40.0
+    set TWO BODY CUTOFF            = 94.8683298050514
+  end
+  subsection Hubbard Parameters
+    set HUBBARD PARAMETERS FILE = 
+  end
+end
+subsection Finite element mesh parameters
+  set DENSITY QUADRATURE RULE         = 16
+  set POLYNOMIAL ORDER                = 7
+  set POLYNOMIAL ORDER DENSITY NODAL  = 0
+  set POLYNOMIAL ORDER ELECTROSTATICS = 0
+  subsection Auto mesh generation parameters
+    set ATOM BALL RADIUS                  = 8
+    set AUTO ADAPT BASE MESH SIZE         = true
+    set BASE MESH SIZE                    = 0.0
+    set GAUSSIAN CONSTANT FORCE GENERATOR = 0.75
+    set GAUSSIAN ORDER FORCE GENERATOR    = 4.0
+    set GAUSSIAN ORDER MOVE MESH TO ATOMS = 4.0
+    set INNER ATOM BALL RADIUS            = 0.0
+    set MESH SIZES FILE                   = 
+    set MESH SIZE AROUND ATOM             = 0.7
+    set MESH SIZE AT ATOM                 = 0.0
+    set NUM LEVELS                        = 10
+    set TOP FRAC                          = 0.1
+    set USE FLAT TOP GENERATOR            = false
+  end
+end
+subsection FunctionalTest
+  set TEST NAME = 
+end
+subsection GPU
+  set AUTO GPU BLOCK SIZES         = true
+  set FINE GRAINED GPU TIMINGS     = false
+  set SUBSPACE ROT FULL CPU MEM    = true
+  set USE DCCL                     = false
+  set USE ELPA GPU KERNEL          = false
+  set USE GPUDIRECT MPI ALL REDUCE = false
+end
+subsection Geometry
+  set ATOMIC COORDINATES FILE      = coordinates.inp
+  set ATOMIC DISP COORDINATES FILE = 
+  set DOMAIN VECTORS FILE          = domainVectors_neg3.inp
+  set NATOMS                       = 12
+  set NATOM TYPES                  = 2
+  subsection Optimization
+    set BFGS STEP METHOD           = QN
+    set CELL CONSTRAINT TYPE       = 12
+    set CELL OPT SOLVER            = LBFGS
+    set CELL STRESS                = false
+    set FORCE TOL                  = 1e-4
+    set ION FORCE                  = false
+    set ION OPT SOLVER             = LBFGS
+    set ION RELAX FLAGS FILE       = 
+    set LBFGS HISTORY              = 5
+    set MAXIMUM CELL UPDATE STEP   = 0.1
+    set MAXIMUM ION UPDATE STEP    = 0.5
+    set MAXIMUM OPTIMIZATION STEPS = 300
+    set MAXIMUM STAGGERED CYCLES   = 300
+    set MAX LINE SEARCH ITER       = 5
+    set NON SELF CONSISTENT FORCE  = false
+    set OPTIMIZATION MODE          = ION
+    set REUSE DENSITY              = 1
+    set REUSE WFC                  = true
+    set STRESS TOL                 = 1e-6
+    set USE PRECONDITIONER         = false
+  end
+end
+subsection Helmholtz problem parameters
+  set ABSOLUTE TOLERANCE HELMHOLTZ = 1e-10
+  set MAXIMUM ITERATIONS HELMHOLTZ = 10000
+end
+subsection Molecular Dynamics
+  set ATOMIC MASSES FILE          = 
+  set BOMD                        = false
+  set EXTRAPOLATE DENSITY         = 0
+  set MAX JACOBIAN RATIO FACTOR   = 1.5
+  set MAX WALL TIME               = 2592000.0
+  set NUMBER OF STEPS             = 1000
+  set STARTING TEMPERATURE        = 300.0
+  set TEMPERATURE CONTROLLER TYPE = NO_CONTROL
+  set THERMOSTAT TIME CONSTANT    = 100
+  set TIME STEP                   = 0.5
+  set TRACKING ATOMIC NO          = 0
+end
+subsection Parallelization
+  set BAND PARAL OPT           = true
+  set MPI ALLREDUCE BLOCK SIZE = 100.0
+  set NPBAND                   = 1
+  set NPKPT                    = 1
+end
+subsection Poisson problem parameters
+  set GPU MODE           = true
+  set MAXIMUM ITERATIONS = 20000
+  set TOLERANCE          = 1e-10
+  set VSELF GPU MODE     = true
+end
+subsection Post-processing Options
+  set DELTA ENERGY                       = 0.01
+  set DOS SMEAR TEMPERATURE              = 500
+  set PRINT KINETIC ENERGY               = false
+  set READ ATOMIC WFC PDOS FROM PSP FILE = false
+  set WRITE DENSITY FE MESH              = false
+  set WRITE DENSITY OF STATES            = false
+  set WRITE DENSITY QUAD DATA            = false
+  set WRITE LOCALIZATION LENGTHS         = false
+  set WRITE LOCAL DENSITY OF STATES      = false
+  set WRITE PROJECTED DENSITY OF STATES  = false
+  set WRITE WFC FE MESH                  = false
+end
+subsection SCF Checkpointing and Restart
+  set LOAD QUAD DATA        = false
+  set RESTART SP FROM NO SP = false
+  set SAVE QUAD DATA        = false
+end
+subsection SCF parameters
+  set ADAPT ANDERSON MIXING PARAMETER = true
+  set COMPUTE ENERGY EACH ITER        = false
+  set CONSTRAINT MAGNETIZATION        = false
+  set ENERGY TOLERANCE                = 1e-07
+  set KERKER MIXING PARAMETER         = 0.05
+  set MAXIMUM ITERATIONS              = 200
+  set MIXING HISTORY                  = 10
+  set MIXING METHOD                   = ANDERSON
+  set MIXING PARAMETER                = 0.7
+  set PURE STATE                      = false
+  set RESTA FERMI WAVEVECTOR          = 5.81
+  set RESTA SCREENING LENGTH          = 6.61
+  set SPIN MIXING ENHANCEMENT FACTOR  = 1.0
+  set STARTING WFC                    = RANDOM
+  set TEMPERATURE                     = 500
+  set TOLERANCE                       = 1e-6
+  set USE ENERGY RESIDUAL METRIC      = false
+  subsection Eigen-solver parameters
+    set ALGO                                                 = NORMAL
+    set ALLOW MULTIPLE PASSES POST FIRST SCF                 = true
+    set CHEBYSHEV FILTER TOLERANCE                           = 0.0
+    set CHEBYSHEV POLYNOMIAL DEGREE                          = 0
+    set CHEBYSHEV POLYNOMIAL DEGREE SCALING FACTOR FIRST SCF = 1.34
+    set CHEBY WFC BLOCK SIZE                                 = 200
+    set COMMUN PREC CHEBY                                    = STANDARD
+    set HIGHEST STATE OF INTEREST FOR CHEBYSHEV FILTERING    = 0
+    set NUMBER OF CORE EIGEN STATES FOR MIXED PREC RR        = 0
+    set NUMBER OF KOHN-SHAM WAVEFUNCTIONS                    = 0
+    set ORTHOGONALIZATION TYPE                               = Auto
+    set OVERLAP COMPUTE COMMUN CHEBY                         = true
+    set OVERLAP COMPUTE COMMUN ORTHO RR                      = true
+    set RESTRICT TO SINGLE FILTER PASS                       = false
+    set REUSE LANCZOS UPPER BOUND                            = false
+    set SCALAPACKPROCS                                       = 0
+    set SCALAPACK BLOCK SIZE                                 = 0
+    set SUBSPACE PROJ SHEP GPU                               = false
+    set SUBSPACE ROT DOFS BLOCK SIZE                         = 10000
+    set TENSOR OP TYPE SINGLE PREC CHEBY                     = FP32
+    set USE APPROXIMATE OVERLAP MATRIX                       = true
+    set USE ELPA                                             = true
+    set USE MIXED PREC CGS SR                                = false
+    set USE MIXED PREC COMMUN ONLY XTOX XTHX                 = false
+    set USE MIXED PREC RR_SR                                 = false
+    set USE MIXED PREC XTHX                                  = false
+    set USE MIXED PREC XTOX                                  = false
+    set USE RESIDUAL CHFSI                                   = true
+    set USE SINGLE PREC CHEBY                                = true
+    set WFC BLOCK SIZE                                       = 400
+  end
+  subsection LOW RANK DIELECM PRECOND
+    set ADAPTIVE RANK REL TOL            = 0.3
+    set BETA TOL                         = 0.1
+    set ESTIMATE JAC CONDITION NO        = false
+    set METHOD SUB TYPE                  = ADAPTIVE
+    set POISSON SOLVER ABS TOL           = 1e-6
+    set STARTING NORM LARGE DAMPING      = 2.0
+    set USE SINGLE PREC DENSITY RESPONSE = false
+  end
+end
+Setting ORTHOGONALIZATION TYPE=CGS for pseudopotential calculations 
+=================================MPI Parallelization=========================================
+Total number of MPI tasks: 8
+k-point parallelization processor groups: 1
+Band parallelization processor groups: 1
+Number of MPI tasks for finite-element domain decomposition: 8
+============================================================================================
+Threads per MPI task: 1
+number of atoms: 12
+number of atoms types: 2
+ Warning: User has requested the number of Kohn-Sham wavefunctions to be less than orequal to half the number of electrons in the system. Setting the Kohn-Sham wavefunctionsto half the number of electrons with a 20 percent buffer to avoid convergence issues inSCF iterations
+ Setting the number of Kohn-Sham wave functions to be 44
+ Setting the number of Kohn-Sham wave functions for Device run to be: 44
+ Setting CHEBY WFC BLOCK SIZE for Device run to be 44
+ Setting WFC BLOCK SIZE for Device run to be 44
+
+Reading Pseudo-potential data for each atom from the list given in : pseudo.inp
+ Reading Pseudopotential File: Li_ONCV_PBE-1.2.upf, with atomic number: 3, and has no nonlinear core-correction
+ Reading Pseudopotential File: O_ONCV_PBE-1.2.upf, with atomic number: 8, and has no nonlinear core-correction
+Total number of k-points 1
+-----------Reciprocal vectors along which the MP grid is to be generated-------------
+G1 : 7.597563853905183739e-01 0.000000000000000000e+00 0.000000000000000000e+00
+G2 : 0.000000000000000000e+00 7.570102779734441123e-01 0.000000000000000000e+00
+G3 : 0.000000000000000000e+00 0.000000000000000000e+00 7.570102779734441123e-01
+Scalapack Matrix created, row procs: 1
+Atomic system initialization, wall time: 0.599846s.
+-----------Simulation Domain bounding vectors (lattice vectors in fully periodic case)-------------
+v1 : 8.269999999999999574e+00 0.000000000000000000e+00 0.000000000000000000e+00
+v2 : 0.000000000000000000e+00 8.300000000000000711e+00 0.000000000000000000e+00
+v3 : 0.000000000000000000e+00 0.000000000000000000e+00 8.300000000000000711e+00
+-----------------------------------------------------------------------------------------
+-----Fractional coordinates of atoms------ 
+AtomId 0:  0.000000000000000000e+00 0.000000000000000000e+00 0.000000000000000000e+00
+AtomId 1:  0.000000000000000000e+00 5.000000000000000000e-01 4.000000000000000222e-01
+AtomId 2:  5.000000000000000000e-01 0.000000000000000000e+00 5.000000000000000000e-01
+AtomId 3:  5.000000000000000000e-01 5.000000000000000000e-01 0.000000000000000000e+00
+AtomId 4:  2.500000000000000000e-01 2.500000000000000000e-01 7.500000000000000000e-01
+AtomId 5:  2.500000000000000000e-01 7.500000000000000000e-01 2.500000000000000000e-01
+AtomId 6:  7.500000000000000000e-01 2.500000000000000000e-01 2.500000000000000000e-01
+AtomId 7:  7.500000000000000000e-01 7.500000000000000000e-01 7.500000000000000000e-01
+AtomId 8:  7.500000000000000000e-01 7.500000000000000000e-01 2.500000000000000000e-01
+AtomId 9:  7.500000000000000000e-01 2.500000000000000000e-01 7.500000000000000000e-01
+AtomId 10:  2.500000000000000000e-01 7.500000000000000000e-01 7.500000000000000000e-01
+AtomId 11:  2.500000000000000000e-01 2.500000000000000000e-01 2.500000000000000000e-01
+-----------------------------------------------------------------------------------------
+Number Image Charges  834
+-------------------k points reduced coordinates and weights-----------------------------
+ [5.000000000000000000e-01, 5.000000000000000000e-01, 5.000000000000000000e-01] 1.000000000000000000e+00
+-----------------------------------------------------------------------------------------
+-------------------k points cartesian coordinates and weights-----------------------------
+ [3.798781926952591870e-01, 3.785051389867220561e-01, 3.785051389867220561e-01] 1.000000000000000000e+00
+-----------------------------------------------------------------------------------------
+image charges and k point generation, wall time: 5.81098s.
+Minimum distance between atoms: 3.182798493464517264e+00
+Periodic Face Normals 1: 6.889000000000001478e+01 0.000000000000000000e+00 0.000000000000000000e+00
+Periodic Face Normals 2: 0.000000000000000000e+00 6.864100000000000534e+01 0.000000000000000000e+00
+Periodic Face Normals 3: 0.000000000000000000e+00 0.000000000000000000e+00 6.864100000000000534e+01
+Periodic Facepairs size: 27
+
+Coarse triangulation number of elements: 27
+refinement in progress, level: 0
+refinement in progress, level: 1
+Hanging node and periodic constraints parallel consistency achieved.
+Triangulation generation summary: 
+ num elements: 1728, num refinement levels: 2, min element length: 6.891666666666647068e-01, max element length: 6.891666666666669272e-01
+ numParallelCells: 1728
+Periodic Face Normals 1: 6.889000000000001478e+01 0.000000000000000000e+00 0.000000000000000000e+00
+Periodic Face Normals 2: 0.000000000000000000e+00 6.864100000000000534e+01 0.000000000000000000e+00
+Periodic Face Normals 3: 0.000000000000000000e+00 0.000000000000000000e+00 6.864100000000000534e+01
+Periodic Facepairs size: 27
+
+Coarse triangulation number of elements: 27
+refinement in progress, level: 0
+refinement in progress, level: 1
+Hanging node and periodic constraints parallel consistency achieved.
+Triangulation generation summary: 
+ num elements: 1728, num refinement levels: 2, min element length: 6.891666666666647068e-01, max element length: 6.891666666666669272e-01
+ numParallelCells: 1728
+mesh generation, wall time: 0.288668s.
+
+Mesh generation completed, Current maximum memory usage across all processors: 5.223178239999999732e+02 MB.
+
+
+Inititialization of meshmovement class objects completed, Current maximum memory usage across all processors: 5.223178239999999732e+02 MB.
+
+
+Distributed dofs, Current maximum memory usage across all processors: 5.254635520000000497e+02 MB.
+
+
+Extracted indices, Current maximum memory usage across all processors: 5.769543680000000450e+02 MB.
+
+
+Created the basic constraint matrices, Current maximum memory usage across all processors: 6.115860480000000052e+02 MB.
+
+Libxc version: 7.0.0
+X Functional: J. W. Furness, A. D. Kaplan, J. Ning, J. P. Perdew, and J. Sun.,  J. Phys. Chem. Lett. 11, 8208-8215 (2020) (DOI 10.1021/acs.jpclett.0c02405)
+C Functional: J. W. Furness, A. D. Kaplan, J. Ning, J. P. Perdew, and J. Sun.,  J. Phys. Chem. Lett. 11, 8208-8215 (2020) (DOI 10.1021/acs.jpclett.0c02405)
+unmoved setup, wall time: 0.346725s.
+
+initUnmovedTriangulation completed, Current maximum memory usage across all processors: 6.119792639999999437e+02 MB.
+
+Start moving triangulation...
+...End moving triangulation
+Mesh movement quality metric, h_min: 6.158600249958601225e-01, h_max: 6.918558952150745123e-01
+Mesh quality check for Auto mesh after mesh movement, maximum jacobian ratio: 1.057018811947441295e+00
+
+
++-------------------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start              | 2.488e-01s |            |
+|                                                       |            |            |
+| Section                                   | no. calls |  wall time | % of total |
++-------------------------------------------+-----------+------------+------------+
+| move mesh to atoms: find closest vertices |         1 | 7.738e-02s |  3.11e+01% |
+| move mesh to atoms: move mesh             |         1 | 1.681e-01s |  6.76e+01% |
++-------------------------------------------+-----------+------------+------------+
+
+
+moveMeshToAtoms completed, Current maximum memory usage across all processors: 6.135521280000000388e+02 MB.
+
+
+Finite element mesh information
+-------------------------------------------------
+FE interpolating polynomial order for Kohn-Sham eigenvalue problem: 7
+FE interpolating polynomial order for electrostatics solve: 7
+FE interpolating polynomial order for nodal electron density computation: 9
+quadrature rule for electron density and kinetic energy density computation: 16
+number of elements: 1728
+number of degrees of freedom for the Kohn-Sham eigenvalue problem : 614125
+Minimum mesh size: 6.158600249958601225e-01
+-------------------------------------------------
+
+-----------------------------------------------------------------------------
+Rough estimate of peak memory requirement (RAM) total: 6.161719999999999864e+00 GB.
+Rough estimate of peak memory requirement (RAM) per MPI task: 7.702149999999999830e-01 GB.
+DFT-FE Message: many of the memory optimizations implemented
+in DFT-FE are useful only for larger system sizes.
+-----------------------------------------------------------------------------
+
+Dofs distributed again, Current maximum memory usage across all processors: 6.135521280000000388e+02 MB.
+
+initBoundaryConditions: Time taken for creating dofhandler related objects: 1.835705359999995068e-01
+
+Created support points, Current maximum memory usage across all processors: 6.135521280000000388e+02 MB.
+
+initBoundaryConditions: Time taken for matrix free reinit: 8.546757399999998839e+00
+
+Called matrix free reinit, Current maximum memory usage across all processors: 2.893111296000000038e+03 MB.
+
+Volume of the domain (Bohr^3): 5.697202999992907735e+02
+Determining the ball radius around the atom for nuclear self-potential solve... 
+...Adaptively set ball radius: 3.250000000000000000e+00
+number bins: 12
+bin 0: number of global atoms: 1
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 3.250000000000000000e+00
+bin 1: number of global atoms: 1
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 3.250000000000000000e+00
+bin 2: number of global atoms: 1
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 3.250000000000000000e+00
+bin 3: number of global atoms: 1
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 3.250000000000000000e+00
+bin 4: number of global atoms: 1
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 3.250000000000000000e+00
+bin 5: number of global atoms: 1
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 3.250000000000000000e+00
+bin 6: number of global atoms: 1
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 3.250000000000000000e+00
+bin 7: number of global atoms: 1
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 3.250000000000000000e+00
+bin 8: number of global atoms: 1
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 3.250000000000000000e+00
+bin 9: number of global atoms: 1
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 3.250000000000000000e+00
+bin 10: number of global atoms: 1
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 3.250000000000000000e+00
+bin 11: number of global atoms: 1
+Reduced ball radius for setting boundary conditions taking hanging nodes into consideration: 3.250000000000000000e+00
+
+
++-------------------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start              | 1.168e+01s |            |
+|                                                       |            |            |
+| Section                                   | no. calls |  wall time | % of total |
++-------------------------------------------+-----------+------------+------------+
+| create bins: find nodes inside atom balls |         4 | 4.889e-01s |  4.19e+00% |
+| create bins: initial overheads            |         1 | 5.430e-02s |  4.65e-01% |
+| create bins: local interaction maps       |         4 | 5.213e-03s | 0.000e+00% |
+| create bins: put in bins                  |         1 | 2.562e-04s | 0.000e+00% |
+| create bins: sanity check                 |         1 | 4.215e-01s |  3.61e+00% |
+| create bins: set boundary conditions      |         1 | 1.069e+01s |  9.16e+01% |
++-------------------------------------------+-----------+------------+------------+
+
+Create atom bins, wall time: 11.6782s.
+updateAtomPositionsAndMoveMesh: initBoundaryConditions: Time taken for bins update: 1.167826716300000101e+01
+locate atom nodes, wall time: 0.0491618s.
+initBoundaryConditions: Time taken for initpRefinedObjects: 1.315852866899999896e+01
+moved setup, wall time: 21.9187s.
+
+initBoundaryConditions completed, Current maximum memory usage across all processors: 5.106827263999999559e+03 MB.
+
+
+Overloaded constraint matrices initialized, Current maximum memory usage across all processors: 5.107220479999999952e+03 MB.
+
+
+Setting initial guess for wavefunctions....
+
+Created flattened array eigenvectors before update ghost values, Current maximum memory usage across all processors: 5.161484287999999651e+03 MB.
+
+Number of wavefunctions generated randomly to be used as initial guess for starting the SCF : 44
+=============================================================================================================================
+number of electrons: 4.800000000000000000e+01
+number of eigen values: 44
+=============================================================================================================================
+initialize wave functions, wall time: 0.105934s.
+
+Created flattened array eigenvectors, Current maximum memory usage across all processors: 5.161484287999999651e+03 MB.
+
+
+Reading initial guess for electron-density.....
+initial total charge before normalizing to number of electrons: 4.709418892864109552e+01
+Initial total charge after normalization: 4.799999999999877076e+01
+initialize density, wall time: 16.4421s.
+
+initRho called, Current maximum memory usage across all processors: 5.194907648000000336e+03 MB.
+
+init electronic fields, wall time: 16.6022s.
+
+initElectronicFields completed, Current maximum memory usage across all processors: 5.194907648000000336e+03 MB.
+
+
+Pseudopotential initalization....
+initPseudoPotentialAll: Time taken for initializing core density for non-linear core correction: 1.754000003018063580e-06
+ONCVclass: Time taken for computeSparseStructureNonLocalProjectors: 8.725165029999999433e-01
+ONCVclass: Time taken for non local psp init: 2.664172000699999643e+01
+psp init, wall time: 27.5144s.
+
+initPseudopotential completed, Current maximum memory usage across all processors: 2.354431590399999914e+04 MB.
+
+init: Time taken for kohnShamDFTOperator class initialization: 4.334039600000494374e-02
+kohnShamDFTOperator init, wall time: 0.0433715s.
+KSDFT problem initialization, wall time: 72.7855s.
+ Time taken for smeared charge initialization for current bin: 4.822378000000071552e-03
+ Time taken for smeared charge initialization for current bin: 7.667631000003893860e-03
+ Time taken for smeared charge initialization for current bin: 6.087901000000783824e-03
+ Time taken for smeared charge initialization for current bin: 6.080511000007504663e-03
+ Time taken for smeared charge initialization for current bin: 1.177917100000058781e-02
+ Time taken for smeared charge initialization for current bin: 1.098145900000702113e-02
+ Time taken for smeared charge initialization for current bin: 1.238461699999504617e-02
+ Time taken for smeared charge initialization for current bin: 1.012195100000212733e-02
+ Time taken for smeared charge initialization for current bin: 1.214468700000281842e-02
+ Time taken for smeared charge initialization for current bin: 1.103996399999118694e-02
+ Time taken for smeared charge initialization for current bin: 9.974400999993804362e-03
+ Time taken for smeared charge initialization for current bin: 1.374399899999900754e-02
+Solve vself in bins: time for smeared charge initialization, compute rhs and diagonal: 4.101331074999990278e+00
+ poissonDevice::solveVselfInBins: time for creating xD: 2.581194200000425099e-02
+ poissonDevice::solveVselfInBins: time for mem allocation: 2.409779599999239963e-02
+ poissonDevice::solveVselfInBins: time for Device CG solver memory allocation: 5.572951199999920391e-02
+Device based Linear Conjugate Gradient solver for bin: 0 started with residual norm squared: 2.100501869900820751e+01
+Device based Linear Conjugate Gradient solver for bin: 1 started with residual norm squared: 1.636147000917873795e+00
+Device based Linear Conjugate Gradient solver for bin: 2 started with residual norm squared: 1.634228346779500907e+00
+Device based Linear Conjugate Gradient solver for bin: 3 started with residual norm squared: 1.633883801498483113e+00
+Device based Linear Conjugate Gradient solver for bin: 4 started with residual norm squared: 2.059079951239451844e+01
+Device based Linear Conjugate Gradient solver for bin: 5 started with residual norm squared: 1.618806049150646187e+00
+Device based Linear Conjugate Gradient solver for bin: 6 started with residual norm squared: 1.616989714796440269e+00
+Device based Linear Conjugate Gradient solver for bin: 7 started with residual norm squared: 1.628183486129373136e+00
+Device based Linear Conjugate Gradient solver for bin: 8 started with residual norm squared: 2.097872483831895352e+01
+Device based Linear Conjugate Gradient solver for bin: 9 started with residual norm squared: 1.635944427947143565e+00
+Device based Linear Conjugate Gradient solver for bin: 10 started with residual norm squared: 1.632979457182406779e+00
+Device based Linear Conjugate Gradient solver for bin: 11 started with residual norm squared: 1.632981960028796919e+00
+Device based Linear Conjugate Gradient solver for bin: 12 started with residual norm squared: 2.097551222280589300e+01
+Device based Linear Conjugate Gradient solver for bin: 13 started with residual norm squared: 1.635867519053344044e+00
+Device based Linear Conjugate Gradient solver for bin: 14 started with residual norm squared: 1.632982600733698941e+00
+Device based Linear Conjugate Gradient solver for bin: 15 started with residual norm squared: 1.632731778445894122e+00
+Device based Linear Conjugate Gradient solver for bin: 16 started with residual norm squared: 5.263922412946792306e+00
+Device based Linear Conjugate Gradient solver for bin: 17 started with residual norm squared: 4.095091516910527307e-01
+Device based Linear Conjugate Gradient solver for bin: 18 started with residual norm squared: 4.086007408490635595e-01
+Device based Linear Conjugate Gradient solver for bin: 19 started with residual norm squared: 4.091483752933654516e-01
+Device based Linear Conjugate Gradient solver for bin: 20 started with residual norm squared: 5.221244812603114127e+00
+Device based Linear Conjugate Gradient solver for bin: 21 started with residual norm squared: 4.082351673054282482e-01
+Device based Linear Conjugate Gradient solver for bin: 22 started with residual norm squared: 4.074471488370017824e-01
+Device based Linear Conjugate Gradient solver for bin: 23 started with residual norm squared: 4.075960854201791661e-01
+Device based Linear Conjugate Gradient solver for bin: 24 started with residual norm squared: 5.221244812598103024e+00
+Device based Linear Conjugate Gradient solver for bin: 25 started with residual norm squared: 4.082351673047583396e-01
+Device based Linear Conjugate Gradient solver for bin: 26 started with residual norm squared: 4.074471488372131689e-01
+Device based Linear Conjugate Gradient solver for bin: 27 started with residual norm squared: 4.075960854201705619e-01
+Device based Linear Conjugate Gradient solver for bin: 28 started with residual norm squared: 5.263922412946910434e+00
+Device based Linear Conjugate Gradient solver for bin: 29 started with residual norm squared: 4.095091516853354707e-01
+Device based Linear Conjugate Gradient solver for bin: 30 started with residual norm squared: 4.086007408437898336e-01
+Device based Linear Conjugate Gradient solver for bin: 31 started with residual norm squared: 4.091483752934755858e-01
+Device based Linear Conjugate Gradient solver for bin: 32 started with residual norm squared: 5.221244812596451013e+00
+Device based Linear Conjugate Gradient solver for bin: 33 started with residual norm squared: 4.082351673050006458e-01
+Device based Linear Conjugate Gradient solver for bin: 34 started with residual norm squared: 4.074471488369188488e-01
+Device based Linear Conjugate Gradient solver for bin: 35 started with residual norm squared: 4.075960854200758599e-01
+Device based Linear Conjugate Gradient solver for bin: 36 started with residual norm squared: 5.263922412950906349e+00
+Device based Linear Conjugate Gradient solver for bin: 37 started with residual norm squared: 4.095091516858502256e-01
+Device based Linear Conjugate Gradient solver for bin: 38 started with residual norm squared: 4.086007408436390653e-01
+Device based Linear Conjugate Gradient solver for bin: 39 started with residual norm squared: 4.091483752934753637e-01
+Device based Linear Conjugate Gradient solver for bin: 40 started with residual norm squared: 5.263922412951712815e+00
+Device based Linear Conjugate Gradient solver for bin: 41 started with residual norm squared: 4.095091516853257008e-01
+Device based Linear Conjugate Gradient solver for bin: 42 started with residual norm squared: 4.086007408440527344e-01
+Device based Linear Conjugate Gradient solver for bin: 43 started with residual norm squared: 4.091483752933503526e-01
+Device based Linear Conjugate Gradient solver for bin: 44 started with residual norm squared: 5.221244812593949902e+00
+Device based Linear Conjugate Gradient solver for bin: 45 started with residual norm squared: 4.082351673046845097e-01
+Device based Linear Conjugate Gradient solver for bin: 46 started with residual norm squared: 4.074471488369414418e-01
+Device based Linear Conjugate Gradient solver for bin: 47 started with residual norm squared: 4.075960854200862959e-01
+Linear Conjugate Gradient solver for bin: 0 converged after 350 iterations. with residual norm squared 2.395948549850444610e-26
+Linear Conjugate Gradient solver for bin: 1 converged after 350 iterations. with residual norm squared 1.292818702717795225e-30
+Linear Conjugate Gradient solver for bin: 2 converged after 350 iterations. with residual norm squared 1.676827676985316808e-30
+Linear Conjugate Gradient solver for bin: 3 converged after 350 iterations. with residual norm squared 8.116333920443318694e-26
+Linear Conjugate Gradient solver for bin: 4 converged after 350 iterations. with residual norm squared 9.399864747991742840e-24
+Linear Conjugate Gradient solver for bin: 5 converged after 350 iterations. with residual norm squared 8.589328263010003761e-30
+Linear Conjugate Gradient solver for bin: 6 converged after 350 iterations. with residual norm squared 1.258960695296366580e-29
+Linear Conjugate Gradient solver for bin: 7 converged after 350 iterations. with residual norm squared 4.307012184682960670e-24
+Linear Conjugate Gradient solver for bin: 8 converged after 350 iterations. with residual norm squared 1.148513581621608559e-27
+Linear Conjugate Gradient solver for bin: 9 converged after 350 iterations. with residual norm squared 2.026456721974382323e-30
+Linear Conjugate Gradient solver for bin: 10 converged after 350 iterations. with residual norm squared 1.470453488570314556e-30
+Linear Conjugate Gradient solver for bin: 11 converged after 350 iterations. with residual norm squared 3.634762517791279008e-27
+Linear Conjugate Gradient solver for bin: 12 converged after 350 iterations. with residual norm squared 3.110109542819157657e-26
+Linear Conjugate Gradient solver for bin: 13 converged after 350 iterations. with residual norm squared 1.922243056070431901e-30
+Linear Conjugate Gradient solver for bin: 14 converged after 350 iterations. with residual norm squared 7.209093600339873865e-31
+Linear Conjugate Gradient solver for bin: 15 converged after 350 iterations. with residual norm squared 1.132816803589736117e-25
+Linear Conjugate Gradient solver for bin: 16 converged after 350 iterations. with residual norm squared 1.447356802366829818e-23
+Linear Conjugate Gradient solver for bin: 17 converged after 350 iterations. with residual norm squared 9.196107424536177577e-23
+Linear Conjugate Gradient solver for bin: 18 converged after 350 iterations. with residual norm squared 1.780932706690336371e-22
+Linear Conjugate Gradient solver for bin: 19 converged after 350 iterations. with residual norm squared 2.124973643738453957e-22
+Linear Conjugate Gradient solver for bin: 20 converged after 350 iterations. with residual norm squared 3.528205855963459241e-22
+Linear Conjugate Gradient solver for bin: 21 converged after 350 iterations. with residual norm squared 6.721603854024950546e-22
+Linear Conjugate Gradient solver for bin: 22 converged after 350 iterations. with residual norm squared 5.932538472946685031e-22
+Linear Conjugate Gradient solver for bin: 23 converged after 350 iterations. with residual norm squared 8.825117663359618521e-23
+Linear Conjugate Gradient solver for bin: 24 converged after 350 iterations. with residual norm squared 3.528912946056619383e-22
+Linear Conjugate Gradient solver for bin: 25 converged after 350 iterations. with residual norm squared 6.691655793090135490e-22
+Linear Conjugate Gradient solver for bin: 26 converged after 350 iterations. with residual norm squared 5.938123246236005253e-22
+Linear Conjugate Gradient solver for bin: 27 converged after 350 iterations. with residual norm squared 8.830945903041397829e-23
+Linear Conjugate Gradient solver for bin: 28 converged after 350 iterations. with residual norm squared 1.444553393250703205e-23
+Linear Conjugate Gradient solver for bin: 29 converged after 350 iterations. with residual norm squared 9.138087493925436455e-23
+Linear Conjugate Gradient solver for bin: 30 converged after 350 iterations. with residual norm squared 1.786999399940647640e-22
+Linear Conjugate Gradient solver for bin: 31 converged after 350 iterations. with residual norm squared 2.124555519644918609e-22
+Linear Conjugate Gradient solver for bin: 32 converged after 350 iterations. with residual norm squared 3.526381191973467598e-22
+Linear Conjugate Gradient solver for bin: 33 converged after 350 iterations. with residual norm squared 6.714346636213523700e-22
+Linear Conjugate Gradient solver for bin: 34 converged after 350 iterations. with residual norm squared 5.942517990150551301e-22
+Linear Conjugate Gradient solver for bin: 35 converged after 350 iterations. with residual norm squared 8.823727619572853928e-23
+Linear Conjugate Gradient solver for bin: 36 converged after 350 iterations. with residual norm squared 1.447196228869515762e-23
+Linear Conjugate Gradient solver for bin: 37 converged after 350 iterations. with residual norm squared 9.181441684651872917e-23
+Linear Conjugate Gradient solver for bin: 38 converged after 350 iterations. with residual norm squared 1.785875294648069628e-22
+Linear Conjugate Gradient solver for bin: 39 converged after 350 iterations. with residual norm squared 2.124263259676631547e-22
+Linear Conjugate Gradient solver for bin: 40 converged after 350 iterations. with residual norm squared 1.447195819442321927e-23
+Linear Conjugate Gradient solver for bin: 41 converged after 350 iterations. with residual norm squared 9.198836499119788208e-23
+Linear Conjugate Gradient solver for bin: 42 converged after 350 iterations. with residual norm squared 1.786241841115253276e-22
+Linear Conjugate Gradient solver for bin: 43 converged after 350 iterations. with residual norm squared 2.124647153788850742e-22
+Linear Conjugate Gradient solver for bin: 44 converged after 350 iterations. with residual norm squared 3.537221154503460179e-22
+Linear Conjugate Gradient solver for bin: 45 converged after 350 iterations. with residual norm squared 6.702570172216702773e-22
+Linear Conjugate Gradient solver for bin: 46 converged after 350 iterations. with residual norm squared 5.941333623716518950e-22
+Linear Conjugate Gradient solver for bin: 47 converged after 350 iterations. with residual norm squared 8.837730748734286818e-23
+ poissonDevice::solveVselfInBins: time for Poisson problem iterations: 2.716631609999993202e+00
+Solve vself in bins: time for poissonDevice::solveVselfInBins : 2.903196139000002063e+00
+ Time taken for vself self energy for current bin: 1.275988000003280831e-03
+ Time taken for vself self energy for current bin: 2.065724999994245081e-03
+ Time taken for vself self energy for current bin: 2.223968999999215157e-03
+ Time taken for vself self energy for current bin: 2.005823999994049700e-03
+ Time taken for vself self energy for current bin: 2.856604000001539134e-03
+ Time taken for vself self energy for current bin: 2.224802000000636326e-03
+ Time taken for vself self energy for current bin: 2.520782000004828660e-03
+ Time taken for vself self energy for current bin: 2.514798999996514794e-03
+ Time taken for vself self energy for current bin: 2.506890999995903258e-03
+ Time taken for vself self energy for current bin: 2.535758999997028695e-03
+ Time taken for vself self energy for current bin: 2.522642000002406348e-03
+ Time taken for vself self energy for current bin: 2.890102999998589439e-03
+Solve vself in bins: time for updating d_vselfFieldBins : 2.256392660000017258e-01
+Nuclear self-potential solve, wall time: 7.45565s.
+Nuclear self-potential solve, wall time: 7.45572s.
+initLocalPSP, max psp tail considered: 6.000000000000000000e+00
+initLocalPSP: Time taken for init1: 1.207593543000001546e+00
+initLocalPSP: Time taken for init2: 2.886286088000005634e+00
+initLocalPSP: Time taken for init3: 1.263721699999990733e+00
+Init local PSP, wall time: 5.36465s.
+
+************************Begin Self-Consistent-Field Iteration:  1 ***********************
+density mixing, wall time: 1.419e-06s.
+
+Poisson solve for total electrostatic potential (rhoIn+b): Time for compute rhs: 3.070423200000504949e-02
+
+initial abs. residual: 6.444661280308426887e-01 , current abs. residual: 9.675630057850531187e-11 , nsteps: 927 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 4.792099070999995547e+00
+phiTot solve, wall time: 4.83041s.
+VEff Computation, wall time: 1.1658s.
+Beginning Chebyshev filter pass 1 for spin 1
+Hamiltonian Matrix Computation, wall time: 1.14483s.
+kPoint: 0
+upper bound of unwanted spectrum:  4.4750000000e+03
+lower bound of unwanted spectrum:  6.3138082638e+01
+Chebyshev polynomial degree: 92
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.772e-02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+L-2 Norm of residue   :
+eigen vector 0: 3.454638706978721885e+00
+eigen vector 1: 3.493353771704017952e+00
+eigen vector 2: 3.458001692245802783e+00
+eigen vector 3: 3.359201111699700704e+00
+eigen vector 4: 3.313672353283428240e+00
+eigen vector 5: 3.393182212852160262e+00
+eigen vector 6: 3.310075526881217645e+00
+eigen vector 7: 3.287700125401253892e+00
+eigen vector 8: 3.336001461026367743e+00
+eigen vector 9: 3.260946088637214579e+00
+eigen vector 10: 3.355829436621355910e+00
+eigen vector 11: 3.338808714403255884e+00
+eigen vector 12: 3.194958350611960096e+00
+eigen vector 13: 3.237856445665365346e+00
+eigen vector 14: 3.330398616947869428e+00
+eigen vector 15: 3.289264077541212750e+00
+eigen vector 16: 3.239619234068237486e+00
+eigen vector 17: 3.305388583884422804e+00
+eigen vector 18: 3.220262254308092320e+00
+eigen vector 19: 3.302644389318006191e+00
+eigen vector 20: 3.287542528796799868e+00
+eigen vector 21: 3.230484761597754773e+00
+eigen vector 22: 3.240084983358699322e+00
+eigen vector 23: 3.237646828128405652e+00
+eigen vector 24: 3.213724896584277513e+00
+eigen vector 25: 3.277092771147525063e+00
+eigen vector 26: 3.194342308412051246e+00
+eigen vector 27: 3.276753494426118074e+00
+eigen vector 28: 3.234279612199429721e+00
+eigen vector 29: 3.288179601242293693e+00
+eigen vector 30: 3.306320292664589378e+00
+eigen vector 31: 3.277897470963239357e+00
+eigen vector 32: 3.359836169816688756e+00
+eigen vector 33: 3.370983426453288967e+00
+eigen vector 34: 3.281979642304416966e+00
+eigen vector 35: 3.368542737308952262e+00
+eigen vector 36: 3.248838053079131427e+00
+eigen vector 37: 3.360586079310509344e+00
+eigen vector 38: 3.354571692011084405e+00
+eigen vector 39: 3.365276766095982364e+00
+eigen vector 40: 3.351961972835707737e+00
+eigen vector 41: 3.351709085492665441e+00
+eigen vector 42: 3.317261723180720878e+00
+eigen vector 43: 3.328128129928734857e+00
+
+eigen value   0: 1.555658081303384677e+00
+eigen value   1: 1.779830616961697087e+00
+eigen value   2: 1.965951186459667266e+00
+eigen value   3: 2.092128837390472285e+00
+eigen value   4: 2.250213263717168566e+00
+eigen value   5: 2.349990327861640527e+00
+eigen value   6: 2.399425511684648793e+00
+eigen value   7: 2.590508114413196505e+00
+eigen value   8: 2.633657401020032651e+00
+eigen value   9: 2.742465960037712591e+00
+eigen value  10: 2.819735188159002259e+00
+eigen value  11: 2.897709696205780450e+00
+eigen value  12: 3.017249360435753758e+00
+eigen value  13: 3.040762891596511253e+00
+eigen value  14: 3.134817803329946972e+00
+eigen value  15: 3.193214127278301895e+00
+eigen value  16: 3.308835613978901691e+00
+eigen value  17: 3.345418640533496912e+00
+eigen value  18: 3.427358867181788504e+00
+eigen value  19: 3.464824301065858148e+00
+eigen value  20: 3.531535654480315589e+00
+eigen value  21: 3.600134238390655383e+00
+eigen value  22: 3.721750378321486252e+00
+eigen value  23: 3.768881919888483978e+00
+eigen value  24: 3.851034377584950263e+00
+eigen value  25: 3.889577872063085806e+00
+eigen value  26: 3.948678008020205965e+00
+eigen value  27: 4.027231434621504569e+00
+eigen value  28: 4.062920487167759553e+00
+eigen value  29: 4.131535198423513577e+00
+eigen value  30: 4.208420137959016927e+00
+eigen value  31: 4.275362512159634143e+00
+eigen value  32: 4.353460717511076439e+00
+eigen value  33: 4.409559316280276420e+00
+eigen value  34: 4.441880072389295719e+00
+eigen value  35: 4.508129417690276419e+00
+eigen value  36: 4.607101876264801277e+00
+eigen value  37: 4.755233494457669963e+00
+eigen value  38: 4.794797420281922129e+00
+eigen value  39: 4.858099504326793827e+00
+eigen value  40: 4.921540896513381114e+00
+eigen value  41: 5.012454193591840301e+00
+eigen value  42: 5.021411686560710130e+00
+eigen value  43: 5.160024984391926139e+00
+
+Fermi energy constraint residual (bisection): 2.519584541005315259e-11
+Fermi energy constraint residual (Newton-Raphson): 2.519584541005315259e-11
+Fermi energy                                     : 3.808387395733723313e+00
+Maximum residual norm among all states with occupation number greater than 1e-3: 3.493353771704017952e+00
+Maximum residual norm of the state closest to and below Fermi level for kpoint 0 spin 0:3.493353771704017952e+00
+Beginning Chebyshev filter pass 2 for spin 1
+Hamiltonian Matrix Computation, wall time: 1.33759s.
+kPoint: 0
+upper bound of unwanted spectrum:  4.4750000000e+03
+lower bound of unwanted spectrum:  5.1600249844e+00
+Chebyshev polynomial degree: 92
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.684e-02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+L-2 Norm of residue   :
+eigen vector 0: 3.466890079167481709e-01
+eigen vector 1: 3.736859478632544862e-01
+eigen vector 2: 4.254814794254423993e-01
+eigen vector 3: 5.002940299901601495e-01
+eigen vector 4: 5.429544602154627864e-01
+eigen vector 5: 5.645534128890193903e-01
+eigen vector 6: 6.053375918001090428e-01
+eigen vector 7: 6.841685286889768181e-01
+eigen vector 8: 4.957754328399951449e-01
+eigen vector 9: 5.687366069344946817e-01
+eigen vector 10: 5.973212513633862075e-01
+eigen vector 11: 6.753039484446504703e-01
+eigen vector 12: 4.170401606508779002e-01
+eigen vector 13: 4.649671171811258219e-01
+eigen vector 14: 4.930434193013618627e-01
+eigen vector 15: 5.074771665309111279e-01
+eigen vector 16: 5.465385782268276094e-01
+eigen vector 17: 5.925693029824716795e-01
+eigen vector 18: 6.079370014117717602e-01
+eigen vector 19: 6.033947941832807915e-01
+eigen vector 20: 6.335409152047526415e-01
+eigen vector 21: 6.842946686267070699e-01
+eigen vector 22: 6.685251383948179749e-01
+eigen vector 23: 6.601567896569022764e-01
+eigen vector 24: 4.963615404614804549e-01
+eigen vector 25: 5.458053960506865643e-01
+eigen vector 26: 5.981980991954286564e-01
+eigen vector 27: 5.166819712629642236e-01
+eigen vector 28: 5.951760634485556700e-01
+eigen vector 29: 5.985798517289648846e-01
+eigen vector 30: 6.055875387299779478e-01
+eigen vector 31: 6.100420044185392854e-01
+eigen vector 32: 5.748001794698577305e-01
+eigen vector 33: 6.184135597650911587e-01
+eigen vector 34: 6.004209941301256181e-01
+eigen vector 35: 5.903098836829228091e-01
+eigen vector 36: 5.651074877882562575e-01
+eigen vector 37: 5.945987987387334472e-01
+eigen vector 38: 5.814398734091495990e-01
+eigen vector 39: 6.360044129065060003e-01
+eigen vector 40: 6.033853760438280256e-01
+eigen vector 41: 5.868541458296395730e-01
+eigen vector 42: 6.110383293051044884e-01
+eigen vector 43: 6.119360458417528736e-01
+
+eigen value   0: -1.420349799381441791e+00
+eigen value   1: -1.414252161212247838e+00
+eigen value   2: -1.397141219598981188e+00
+eigen value   3: -1.371551309712336186e+00
+eigen value   4: -1.353760159640931882e+00
+eigen value   5: -1.336585341754077838e+00
+eigen value   6: -1.306490624707110415e+00
+eigen value   7: -1.258672547176681755e+00
+eigen value   8: -4.728605020305806095e-01
+eigen value   9: -4.253393715072372738e-01
+eigen value  10: -3.786612439185032541e-01
+eigen value  11: -3.469837841947850943e-01
+eigen value  12: 6.727639343771628366e-02
+eigen value  13: 7.729905597314788712e-02
+eigen value  14: 1.360018159401286675e-01
+eigen value  15: 1.681919278791223771e-01
+eigen value  16: 2.191044896050289292e-01
+eigen value  17: 2.559899964150698648e-01
+eigen value  18: 2.953579376538216228e-01
+eigen value  19: 3.542004630909204033e-01
+eigen value  20: 3.730811100030707039e-01
+eigen value  21: 4.395361603265780515e-01
+eigen value  22: 5.229167946449064797e-01
+eigen value  23: 5.785705467465555030e-01
+eigen value  24: 6.561888951186495289e-01
+eigen value  25: 7.129690018249003058e-01
+eigen value  26: 7.699584800113128402e-01
+eigen value  27: 8.007105429244359973e-01
+eigen value  28: 8.444612358096718063e-01
+eigen value  29: 9.418537551578660683e-01
+eigen value  30: 9.739251633342930203e-01
+eigen value  31: 1.027095607063577720e+00
+eigen value  32: 1.070017089212657035e+00
+eigen value  33: 1.118168629643130352e+00
+eigen value  34: 1.158395269347837209e+00
+eigen value  35: 1.241636358056124489e+00
+eigen value  36: 1.251388941429030011e+00
+eigen value  37: 1.289171753760854688e+00
+eigen value  38: 1.306636937823151934e+00
+eigen value  39: 1.382484190271983771e+00
+eigen value  40: 1.431333177022968917e+00
+eigen value  41: 1.497695608339170592e+00
+eigen value  42: 1.555031597316905767e+00
+eigen value  43: 1.681985497867985790e+00
+
+Fermi energy constraint residual (bisection): 1.289492956857429817e-10
+Fermi energy constraint residual (Newton-Raphson): 3.073097332162433304e-11
+Fermi energy                                     : 6.173611477733812469e-01
+Maximum residual norm among all states with occupation number greater than 1e-3: 6.842946686267070699e-01
+Maximum residual norm of the state closest to and below Fermi level for kpoint 0 spin 0:6.842946686267070699e-01
+Beginning Chebyshev filter pass 3 for spin 1
+Hamiltonian Matrix Computation, wall time: 1.29706s.
+kPoint: 0
+upper bound of unwanted spectrum:  4.4750000000e+03
+lower bound of unwanted spectrum:  1.6819854979e+00
+Chebyshev polynomial degree: 92
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.668e-02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+L-2 Norm of residue   :
+eigen vector 0: 3.028961647702866494e-02
+eigen vector 1: 2.380071360466230398e-02
+eigen vector 2: 3.078314163856652949e-02
+eigen vector 3: 2.285624015830818243e-02
+eigen vector 4: 2.792707379834210094e-02
+eigen vector 5: 3.532980146729680637e-02
+eigen vector 6: 4.271852026826991611e-02
+eigen vector 7: 6.230424072386316764e-02
+eigen vector 8: 7.361852435985256904e-02
+eigen vector 9: 6.349064304818091697e-02
+eigen vector 10: 8.211166298726378654e-02
+eigen vector 11: 9.501631942015756338e-02
+eigen vector 12: 8.580573461430815452e-02
+eigen vector 13: 1.002512540899167803e-01
+eigen vector 14: 1.264247279001040059e-01
+eigen vector 15: 1.381128843022104424e-01
+eigen vector 16: 9.090618575627786024e-02
+eigen vector 17: 1.087669718782926509e-01
+eigen vector 18: 1.065172757971137446e-01
+eigen vector 19: 1.203166396783453135e-01
+eigen vector 20: 1.384952765778359185e-01
+eigen vector 21: 1.709680345402574686e-01
+eigen vector 22: 2.007543633657161986e-01
+eigen vector 23: 2.207645241538793435e-01
+eigen vector 24: 1.191152154171096905e-01
+eigen vector 25: 1.218898294896396811e-01
+eigen vector 26: 1.537088559940837096e-01
+eigen vector 27: 1.404163709032766327e-01
+eigen vector 28: 1.256269009617117516e-01
+eigen vector 29: 1.390450318723894518e-01
+eigen vector 30: 1.643501476476189327e-01
+eigen vector 31: 1.795135039388787712e-01
+eigen vector 32: 1.672366953251725186e-01
+eigen vector 33: 1.780907608089299654e-01
+eigen vector 34: 2.087263449051210140e-01
+eigen vector 35: 2.266478798241826076e-01
+eigen vector 36: 2.340945323794952904e-01
+eigen vector 37: 2.629638300416660690e-01
+eigen vector 38: 2.044890440964652056e-01
+eigen vector 39: 1.956127063834581792e-01
+eigen vector 40: 2.446051247466186351e-01
+eigen vector 41: 2.456725020815931915e-01
+eigen vector 42: 2.599490992800855826e-01
+eigen vector 43: 2.126222715701203136e-01
+
+eigen value   0: -1.464785642097683915e+00
+eigen value   1: -1.464168815494763853e+00
+eigen value   2: -1.464053940038798407e+00
+eigen value   3: -1.463886231014281947e+00
+eigen value   4: -1.463749113072569275e+00
+eigen value   5: -1.463699544547910403e+00
+eigen value   6: -1.463339618824527122e+00
+eigen value   7: -1.462499266703353840e+00
+eigen value   8: -6.141317868333335817e-01
+eigen value   9: -6.036467877748536992e-01
+eigen value  10: -6.017730851315306051e-01
+eigen value  11: -5.996806936357177431e-01
+eigen value  12: -7.117945987763212023e-02
+eigen value  13: -6.624773809878073405e-02
+eigen value  14: -6.005187360757244242e-02
+eigen value  15: -5.115530409871843487e-02
+eigen value  16: -1.267833121937618317e-03
+eigen value  17: 5.710429018420400127e-03
+eigen value  18: 1.184490178574449694e-02
+eigen value  19: 1.643267945736480787e-02
+eigen value  20: 2.220841179305258623e-02
+eigen value  21: 3.559052413167381607e-02
+eigen value  22: 4.826209860361242721e-02
+eigen value  23: 6.179829453034065001e-02
+eigen value  24: 4.594519959917375829e-01
+eigen value  25: 4.727925274011334222e-01
+eigen value  26: 4.834754550899051928e-01
+eigen value  27: 5.160542916965817906e-01
+eigen value  28: 5.558209596886971582e-01
+eigen value  29: 5.745584071692987349e-01
+eigen value  30: 6.109019679340783604e-01
+eigen value  31: 6.274491014791510057e-01
+eigen value  32: 6.502207895447882358e-01
+eigen value  33: 6.673722013419262078e-01
+eigen value  34: 6.986311960672620947e-01
+eigen value  35: 7.235641087386116554e-01
+eigen value  36: 7.792721665340978099e-01
+eigen value  37: 8.176149314875850171e-01
+eigen value  38: 8.550404721961910592e-01
+eigen value  39: 9.365761968316629327e-01
+eigen value  40: 9.763468135862131136e-01
+eigen value  41: 1.053075081245398614e+00
+eigen value  42: 1.094426137418181622e+00
+eigen value  43: 1.146788302755807676e+00
+
+Fermi energy constraint residual (bisection): 0.000000000000000000e+00
+Fermi energy constraint residual (Newton-Raphson): 0.000000000000000000e+00
+Fermi energy                                     : 1.674480734357483291e-01
+Maximum residual norm among all states with occupation number greater than 1e-3: 2.207645241538793435e-01
+Maximum residual norm of the state closest to and below Fermi level for kpoint 0 spin 0:2.207645241538793435e-01
+Beginning Chebyshev filter pass 4 for spin 1
+Hamiltonian Matrix Computation, wall time: 1.30729s.
+kPoint: 0
+upper bound of unwanted spectrum:  4.4750000000e+03
+lower bound of unwanted spectrum:  1.1467883028e+00
+Chebyshev polynomial degree: 92
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.760e-02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+L-2 Norm of residue   :
+eigen vector 0: 2.993625204481662264e-03
+eigen vector 1: 1.759965252805352444e-03
+eigen vector 2: 2.022359378893138267e-03
+eigen vector 3: 1.772372577984282320e-03
+eigen vector 4: 1.644309122130962727e-03
+eigen vector 5: 1.793081299902244503e-03
+eigen vector 6: 1.350624335423099157e-03
+eigen vector 7: 1.970130600509543192e-03
+eigen vector 8: 8.806938983687052219e-03
+eigen vector 9: 9.893914855071407957e-03
+eigen vector 10: 6.881435076148273433e-03
+eigen vector 11: 1.085796636122667372e-02
+eigen vector 12: 2.350068516638606150e-02
+eigen vector 13: 1.743794418297635318e-02
+eigen vector 14: 2.482219272369724089e-02
+eigen vector 15: 2.960597239312666093e-02
+eigen vector 16: 2.226235102021240087e-02
+eigen vector 17: 3.118578601337702871e-02
+eigen vector 18: 1.850411372621221795e-02
+eigen vector 19: 2.886493037986455346e-02
+eigen vector 20: 2.852202200489724684e-02
+eigen vector 21: 2.941477038188058599e-02
+eigen vector 22: 4.382883641039997391e-02
+eigen vector 23: 5.235185643677613826e-02
+eigen vector 24: 3.796224279313888811e-02
+eigen vector 25: 5.288077409168621956e-02
+eigen vector 26: 5.825878851197337227e-02
+eigen vector 27: 6.666542822934570789e-02
+eigen vector 28: 3.626744272389533646e-02
+eigen vector 29: 5.350572509433793728e-02
+eigen vector 30: 8.037975534215011097e-02
+eigen vector 31: 9.342785272911337258e-02
+eigen vector 32: 5.205478755086545561e-02
+eigen vector 33: 6.404930956728362157e-02
+eigen vector 34: 5.963164962432226934e-02
+eigen vector 35: 7.590782717181140948e-02
+eigen vector 36: 1.118398619776104774e-01
+eigen vector 37: 1.224771551108305850e-01
+eigen vector 38: 1.675062079657423930e-01
+eigen vector 39: 1.758443837735343407e-01
+eigen vector 40: 7.924873644806529338e-02
+eigen vector 41: 1.211908263393189217e-01
+eigen vector 42: 1.374307759622296066e-01
+eigen vector 43: 1.738791591335074049e-01
+
+eigen value   0: -1.465399748759742549e+00
+eigen value   1: -1.464510396297543648e+00
+eigen value   2: -1.464504637369230311e+00
+eigen value   3: -1.464314619055920419e+00
+eigen value   4: -1.464117129439206133e+00
+eigen value   5: -1.464115845287643491e+00
+eigen value   6: -1.463990726038195467e+00
+eigen value   7: -1.463835858116262267e+00
+eigen value   8: -6.179473075965759010e-01
+eigen value   9: -6.065329534788677091e-01
+eigen value  10: -6.059040622743049331e-01
+eigen value  11: -6.058544917661826679e-01
+eigen value  12: -8.015110195349951783e-02
+eigen value  13: -7.608271052022755332e-02
+eigen value  14: -7.571272605908717368e-02
+eigen value  15: -7.451948279740681913e-02
+eigen value  16: -9.855066909359716867e-03
+eigen value  17: -9.337318887629052558e-03
+eigen value  18: 2.073858876937545621e-03
+eigen value  19: 2.863502534759883051e-03
+eigen value  20: 3.554992820987996644e-03
+eigen value  21: 4.265538462157591852e-03
+eigen value  22: 5.281292804666632736e-03
+eigen value  23: 7.327092699150342982e-03
+eigen value  24: 4.379240806230156324e-01
+eigen value  25: 4.428540233860373543e-01
+eigen value  26: 4.463189944682734445e-01
+eigen value  27: 4.757446428297736896e-01
+eigen value  28: 5.334930433469106115e-01
+eigen value  29: 5.396286429470765755e-01
+eigen value  30: 5.510782731907150067e-01
+eigen value  31: 5.592256395215068343e-01
+eigen value  32: 6.093329808110170553e-01
+eigen value  33: 6.180286201158982085e-01
+eigen value  34: 6.224820716084745742e-01
+eigen value  35: 6.290333943127909277e-01
+eigen value  36: 6.447431034172043107e-01
+eigen value  37: 6.716372530123975171e-01
+eigen value  38: 7.173028372789003182e-01
+eigen value  39: 7.507034925630268196e-01
+eigen value  40: 8.667383664102278340e-01
+eigen value  41: 8.864278423034412935e-01
+eigen value  42: 9.130751279594405689e-01
+eigen value  43: 1.018095733687531146e+00
+
+Fermi energy constraint residual (bisection): 1.440270125385723077e-11
+Fermi energy constraint residual (Newton-Raphson): 1.440270125385723077e-11
+Fermi energy                                     : 3.972218630757127222e-01
+Maximum residual norm among all states with occupation number greater than 1e-3: 5.235185643677613826e-02
+Maximum residual norm of the state closest to and below Fermi level for kpoint 0 spin 0:5.235185643677613826e-02
+Beginning Chebyshev filter pass 5 for spin 1
+Hamiltonian Matrix Computation, wall time: 1.40075s.
+kPoint: 0
+upper bound of unwanted spectrum:  4.4750000000e+03
+lower bound of unwanted spectrum:  1.0180957337e+00
+Chebyshev polynomial degree: 92
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.673e-02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+L-2 Norm of residue   :
+eigen vector 0: 1.416967420742267132e-04
+eigen vector 1: 7.621290724159069914e-05
+eigen vector 2: 8.675083789424559893e-05
+eigen vector 3: 7.731325877056028761e-05
+eigen vector 4: 7.897089828446537756e-05
+eigen vector 5: 7.084901125170898172e-05
+eigen vector 6: 5.613346881982890491e-05
+eigen vector 7: 9.115829758954870348e-05
+eigen vector 8: 9.487813171602491220e-04
+eigen vector 9: 1.041757145060444268e-03
+eigen vector 10: 6.250229040500807076e-04
+eigen vector 11: 1.006579280798253423e-03
+eigen vector 12: 4.246913385683526512e-03
+eigen vector 13: 4.281143625833597026e-03
+eigen vector 14: 3.473521285175473761e-03
+eigen vector 15: 4.180232054272589766e-03
+eigen vector 16: 6.593109109626081425e-03
+eigen vector 17: 4.591760516305280065e-03
+eigen vector 18: 7.374042492905976375e-03
+eigen vector 19: 5.078557920248972547e-03
+eigen vector 20: 7.889699934260568231e-03
+eigen vector 21: 7.841442847311383066e-03
+eigen vector 22: 7.344706768631585787e-03
+eigen vector 23: 6.833803750885531110e-03
+eigen vector 24: 1.945537155974667518e-02
+eigen vector 25: 1.651790587430983573e-02
+eigen vector 26: 2.667261422555918665e-02
+eigen vector 27: 2.778606923647171378e-02
+eigen vector 28: 1.988686494518695710e-02
+eigen vector 29: 2.311785827830541498e-02
+eigen vector 30: 3.784978628970421533e-02
+eigen vector 31: 4.215958052530389966e-02
+eigen vector 32: 1.849385944813525598e-02
+eigen vector 33: 3.261343709061930579e-02
+eigen vector 34: 3.722943754123647642e-02
+eigen vector 35: 3.770495977358148676e-02
+eigen vector 36: 4.107977281360696009e-02
+eigen vector 37: 6.228938598669436777e-02
+eigen vector 38: 7.232881368379037723e-02
+eigen vector 39: 9.313107718672140878e-02
+eigen vector 40: 4.631330405481690060e-02
+eigen vector 41: 4.699526663304331303e-02
+eigen vector 42: 5.573639958893819579e-02
+eigen vector 43: 1.199952753695827240e-01
+
+eigen value   0: -1.465403721460423636e+00
+eigen value   1: -1.464511762760092317e+00
+eigen value   2: -1.464506384250583437e+00
+eigen value   3: -1.464315986579351359e+00
+eigen value   4: -1.464118456245265598e+00
+eigen value   5: -1.464117075388492673e+00
+eigen value   6: -1.463991508719977297e+00
+eigen value   7: -1.463837542402884440e+00
+eigen value   8: -6.180012869017706967e-01
+eigen value   9: -6.066037689107277586e-01
+eigen value  10: -6.059343621312589523e-01
+eigen value  11: -6.059336175623417642e-01
+eigen value  12: -8.075294114181807981e-02
+eigen value  13: -7.641506904129004296e-02
+eigen value  14: -7.636838858418201759e-02
+eigen value  15: -7.531833626076743504e-02
+eigen value  16: -1.060613687968860880e-02
+eigen value  17: -1.034899174866880586e-02
+eigen value  18: 1.369585477108226177e-03
+eigen value  19: 1.934503512862960394e-03
+eigen value  20: 2.417483980133730906e-03
+eigen value  21: 3.058809744729557110e-03
+eigen value  22: 3.231663741811332050e-03
+eigen value  23: 4.920013212744997824e-03
+eigen value  24: 4.346731383181356434e-01
+eigen value  25: 4.371592055830026968e-01
+eigen value  26: 4.382379628064229649e-01
+eigen value  27: 4.651837536216930080e-01
+eigen value  28: 5.304849255422505738e-01
+eigen value  29: 5.329585728201464701e-01
+eigen value  30: 5.347829063507163472e-01
+eigen value  31: 5.367096545007197239e-01
+eigen value  32: 6.040337982622319135e-01
+eigen value  33: 6.066623122236042276e-01
+eigen value  34: 6.095746511950907998e-01
+eigen value  35: 6.165225293672415008e-01
+eigen value  36: 6.208988920216952367e-01
+eigen value  37: 6.348430435572891550e-01
+eigen value  38: 6.423730735783498291e-01
+eigen value  39: 6.631960320389830299e-01
+eigen value  40: 8.496919303806959034e-01
+eigen value  41: 8.576826729191513454e-01
+eigen value  42: 8.649194903727283057e-01
+eigen value  43: 9.023026390107377059e-01
+
+Fermi energy constraint residual (bisection): 0.000000000000000000e+00
+Fermi energy constraint residual (Newton-Raphson): 0.000000000000000000e+00
+Fermi energy                                     : 3.103760488929473427e-01
+Maximum residual norm among all states with occupation number greater than 1e-3: 7.889699934260568231e-03
+Fermi Energy computed: 3.103760488929473427e-01
+Time for compute rho on Device: 2.163509810000050493e-01
+compute rho, wall time: 0.255109s.
+
+number of electrons: 4.799999997389323170e+01
+***********************Self-Consistent-Field Iteration:  1 complete**********************
+Wall time for the above scf iteration: 1.874460042500000156e+01 seconds
+Number of Chebyshev filtered subspace iterations: 5
+
+************************Begin Self-Consistent-Field Iteration:  2 ***********************
+Adaptive Anderson mixing parameter for Rho: 6.999999999999999556e-01
+ANDERSON mixing, L2 norm of electron-density difference: 4.780743888824044996e-01
+ANDERSON mixing, L2 norm of Kinetic energy density difference: 1.233973414214630715e+01
+ANDERSON mixing, L2 norm of total density difference: 8.732055709286230538e+00
+density mixing, wall time: 0.103224s.
+
+Poisson solve for total electrostatic potential (rhoIn+b): Time for compute rhs: 9.779555999998024163e-03
+
+initial abs. residual: 2.770323279587506848e-02 , current abs. residual: 9.478741056298112248e-11 , nsteps: 882 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 4.562644410000004314e+00
+phiTot solve, wall time: 4.57973s.
+VEff Computation, wall time: 1.18171s.
+Beginning Chebyshev filter pass 1 for spin 1
+Hamiltonian Matrix Computation, wall time: 1.35943s.
+kPoint: 0
+upper bound of unwanted spectrum:  4.4480000000e+03
+lower bound of unwanted spectrum:  9.0230263901e-01
+Chebyshev polynomial degree: 69
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.679e-02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+L-2 Norm of residue   :
+eigen vector 0: 2.938343201677517946e-03
+eigen vector 1: 2.939010525976608768e-03
+eigen vector 2: 2.933423205062847452e-03
+eigen vector 3: 2.937614067897604923e-03
+eigen vector 4: 3.326530404583805112e-03
+eigen vector 5: 3.246153548108851594e-03
+eigen vector 6: 3.258024114010051389e-03
+eigen vector 7: 3.253665097808336720e-03
+eigen vector 8: 1.113490830172193108e-02
+eigen vector 9: 1.169967027343825176e-02
+eigen vector 10: 1.159086211960913028e-02
+eigen vector 11: 1.364443647162022835e-02
+eigen vector 12: 1.861716095939635468e-02
+eigen vector 13: 1.889569540915641416e-02
+eigen vector 14: 1.873067207123031708e-02
+eigen vector 15: 1.866946579696135769e-02
+eigen vector 16: 2.054520082825685157e-02
+eigen vector 17: 2.278492555755369867e-02
+eigen vector 18: 1.856871066099947953e-02
+eigen vector 19: 2.351751390121016930e-02
+eigen vector 20: 2.011915568707127802e-02
+eigen vector 21: 2.380064701053949058e-02
+eigen vector 22: 2.734652651642248758e-02
+eigen vector 23: 2.517230393335241276e-02
+eigen vector 24: 4.540425855697271390e-02
+eigen vector 25: 4.228008338113641018e-02
+eigen vector 26: 4.558149436320507036e-02
+eigen vector 27: 4.585595979349862961e-02
+eigen vector 28: 5.835405002712556327e-02
+eigen vector 29: 5.534460546061505809e-02
+eigen vector 30: 5.432254999182721533e-02
+eigen vector 31: 5.690242914037921262e-02
+eigen vector 32: 5.012548268871517415e-02
+eigen vector 33: 5.006918231361161264e-02
+eigen vector 34: 5.242277956501453090e-02
+eigen vector 35: 6.174091044890447910e-02
+eigen vector 36: 6.766858922554686018e-02
+eigen vector 37: 6.366054476255203487e-02
+eigen vector 38: 7.234392648547320614e-02
+eigen vector 39: 7.752526015363743472e-02
+eigen vector 40: 9.774360747572893859e-02
+eigen vector 41: 9.962246964076364175e-02
+eigen vector 42: 1.077818758034627400e-01
+eigen vector 43: 1.301136538094481987e-01
+
+eigen value   0: -1.535517055570870593e+00
+eigen value   1: -1.535477523233652164e+00
+eigen value   2: -1.535405083342896493e+00
+eigen value   3: -1.535215666779232713e+00
+eigen value   4: -1.477109934225980803e+00
+eigen value   5: -1.476739469886016121e+00
+eigen value   6: -1.476469298192735646e+00
+eigen value   7: -1.476188120198285603e+00
+eigen value   8: -4.493274732546489458e-01
+eigen value   9: -4.320980957441649672e-01
+eigen value  10: -4.306818700470487760e-01
+eigen value  11: -4.136499776306505893e-01
+eigen value  12: 2.777765308317142745e-02
+eigen value  13: 3.136157757275036262e-02
+eigen value  14: 3.167500304983394965e-02
+eigen value  15: 3.405327694701537622e-02
+eigen value  16: 1.410451919862733827e-01
+eigen value  17: 1.423812690569542239e-01
+eigen value  18: 1.437050134480644115e-01
+eigen value  19: 1.545290439960128881e-01
+eigen value  20: 1.555655636284649090e-01
+eigen value  21: 1.649330589850454554e-01
+eigen value  22: 1.654376201777426891e-01
+eigen value  23: 1.713181861410241202e-01
+eigen value  24: 4.878883761654504991e-01
+eigen value  25: 5.035057689063237030e-01
+eigen value  26: 5.045239202796730771e-01
+eigen value  27: 5.458508495143408190e-01
+eigen value  28: 5.764245555746810856e-01
+eigen value  29: 5.884641179948171263e-01
+eigen value  30: 5.889822609155734856e-01
+eigen value  31: 5.898858563577948910e-01
+eigen value  32: 6.221648942372468571e-01
+eigen value  33: 6.246404021680154184e-01
+eigen value  34: 6.260882300060217620e-01
+eigen value  35: 6.297150898557207777e-01
+eigen value  36: 6.336753208730687703e-01
+eigen value  37: 6.527718636460811963e-01
+eigen value  38: 6.569269472326071391e-01
+eigen value  39: 6.918391564055577092e-01
+eigen value  40: 8.924461638211738101e-01
+eigen value  41: 9.018873228496883110e-01
+eigen value  42: 9.104221698237333626e-01
+eigen value  43: 9.269100119305900831e-01
+
+Fermi energy constraint residual (bisection): 0.000000000000000000e+00
+Fermi energy constraint residual (Newton-Raphson): 0.000000000000000000e+00
+Fermi energy                                     : 3.113032450552248864e-01
+Maximum residual norm among all states with occupation number greater than 1e-3: 2.734652651642248758e-02
+Fermi Energy computed: 3.113032450552248864e-01
+Time for compute rho on Device: 2.264641569999952253e-01
+compute rho, wall time: 0.25138s.
+
+number of electrons: 4.799999993121240749e+01
+***********************Self-Consistent-Field Iteration:  2 complete**********************
+Wall time for the above scf iteration: 8.780299633000000270e+00 seconds
+Number of Chebyshev filtered subspace iterations: 1
+
+************************Begin Self-Consistent-Field Iteration:  3 ***********************
+Adaptive Anderson mixing parameter for Rho: 8.052123290586489235e-01
+ANDERSON mixing, L2 norm of electron-density difference: 4.899135298767244295e-01
+ANDERSON mixing, L2 norm of Kinetic energy density difference: 3.430496140029957619e+00
+ANDERSON mixing, L2 norm of total density difference: 2.450338653484116946e+00
+density mixing, wall time: 0.163539s.
+
+Poisson solve for total electrostatic potential (rhoIn+b): Time for compute rhs: 8.746313999992594290e-03
+
+initial abs. residual: 2.101676276831163093e-02 , current abs. residual: 9.993315560383577559e-11 , nsteps: 849 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 4.400788805000004800e+00
+phiTot solve, wall time: 4.4161s.
+VEff Computation, wall time: 1.18096s.
+Beginning Chebyshev filter pass 1 for spin 1
+Hamiltonian Matrix Computation, wall time: 1.35541s.
+kPoint: 0
+upper bound of unwanted spectrum:  4.4250000000e+03
+lower bound of unwanted spectrum:  9.2691001193e-01
+Chebyshev polynomial degree: 69
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.680e-02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+L-2 Norm of residue   :
+eigen vector 0: 2.339275036647668875e-03
+eigen vector 1: 2.250929597930660317e-03
+eigen vector 2: 2.253631822254592403e-03
+eigen vector 3: 2.348244399267718045e-03
+eigen vector 4: 2.255577200649914148e-03
+eigen vector 5: 2.346619515514439171e-03
+eigen vector 6: 2.353983929674115065e-03
+eigen vector 7: 2.252998566310321533e-03
+eigen vector 8: 1.297608429091534274e-02
+eigen vector 9: 1.044668407316996436e-02
+eigen vector 10: 1.041624424691153968e-02
+eigen vector 11: 9.806350500831976721e-03
+eigen vector 12: 2.269361141438201376e-02
+eigen vector 13: 2.366629252483165580e-02
+eigen vector 14: 2.414245372820831778e-02
+eigen vector 15: 2.197722179774546855e-02
+eigen vector 16: 2.326079533727485812e-02
+eigen vector 17: 2.685376034595629915e-02
+eigen vector 18: 2.570038926478271368e-02
+eigen vector 19: 2.049264481921199768e-02
+eigen vector 20: 2.270599977528543409e-02
+eigen vector 21: 2.131836058863001426e-02
+eigen vector 22: 2.289929958781844813e-02
+eigen vector 23: 2.047393679563339064e-02
+eigen vector 24: 5.315028708381323852e-02
+eigen vector 25: 4.830334298869552734e-02
+eigen vector 26: 4.843888556063813411e-02
+eigen vector 27: 5.016158382174680519e-02
+eigen vector 28: 6.676010934482670689e-02
+eigen vector 29: 6.935312995674855485e-02
+eigen vector 30: 6.953812042380926040e-02
+eigen vector 31: 7.001335165198176169e-02
+eigen vector 32: 6.462938692680002262e-02
+eigen vector 33: 6.536684599856813771e-02
+eigen vector 34: 6.631794105860631949e-02
+eigen vector 35: 7.111988031581452374e-02
+eigen vector 36: 7.066437790849174061e-02
+eigen vector 37: 6.777692661219500425e-02
+eigen vector 38: 7.155059246593092892e-02
+eigen vector 39: 7.704632625397425660e-02
+eigen vector 40: 1.384324194684064813e-01
+eigen vector 41: 1.433928640527491194e-01
+eigen vector 42: 1.496365770526255912e-01
+eigen vector 43: 1.587156857239578334e-01
+
+eigen value   0: -1.473400212099562179e+00
+eigen value   1: -1.472916733823881552e+00
+eigen value   2: -1.472490027453548844e+00
+eigen value   3: -1.472289602815053611e+00
+eigen value   4: -1.471941086282192224e+00
+eigen value   5: -1.471876854633042297e+00
+eigen value   6: -1.471193013752621681e+00
+eigen value   7: -1.470890268405194323e+00
+eigen value   8: -6.431422617386274299e-01
+eigen value   9: -5.995769732090275861e-01
+eigen value  10: -5.994413785475423140e-01
+eigen value  11: -5.916691859082826577e-01
+eigen value  12: -8.948953486757847686e-02
+eigen value  13: -8.368386982612582847e-02
+eigen value  14: -8.351535224225881127e-02
+eigen value  15: -6.827687951076634454e-02
+eigen value  16: -2.405730180632272008e-02
+eigen value  17: -2.320083501000310203e-02
+eigen value  18: -1.460818203648732785e-02
+eigen value  19: -5.393923349660473873e-04
+eigen value  20: -1.107010792097504762e-04
+eigen value  21: 3.279119641382244234e-03
+eigen value  22: 3.891983566333798768e-03
+eigen value  23: 4.569178351821572004e-03
+eigen value  24: 4.383396313199011129e-01
+eigen value  25: 4.480873900707871837e-01
+eigen value  26: 4.484544323588680048e-01
+eigen value  27: 4.778391952038061330e-01
+eigen value  28: 5.473227322380298521e-01
+eigen value  29: 5.568578618317336915e-01
+eigen value  30: 5.571636769746917128e-01
+eigen value  31: 5.574999543441502281e-01
+eigen value  32: 6.225511766071459840e-01
+eigen value  33: 6.251511681450562241e-01
+eigen value  34: 6.276239823624230052e-01
+eigen value  35: 6.293952099728294947e-01
+eigen value  36: 6.321338024200651162e-01
+eigen value  37: 6.426547769077687322e-01
+eigen value  38: 6.449948999398382732e-01
+eigen value  39: 6.565911055753047565e-01
+eigen value  40: 8.610594739777881479e-01
+eigen value  41: 8.718048873327846060e-01
+eigen value  42: 8.773201742308004425e-01
+eigen value  43: 8.857596847473470092e-01
+
+Fermi energy constraint residual (bisection): 0.000000000000000000e+00
+Fermi energy constraint residual (Newton-Raphson): 0.000000000000000000e+00
+Fermi energy                                     : 2.959697105356197122e-01
+Maximum residual norm among all states with occupation number greater than 1e-3: 2.685376034595629915e-02
+Fermi Energy computed: 2.959697105356197122e-01
+Time for compute rho on Device: 2.274755509999977221e-01
+compute rho, wall time: 0.24976s.
+
+number of electrons: 4.799999996235793276e+01
+***********************Self-Consistent-Field Iteration:  3 complete**********************
+Wall time for the above scf iteration: 8.680784644999999244e+00 seconds
+Number of Chebyshev filtered subspace iterations: 1
+
+************************Begin Self-Consistent-Field Iteration:  4 ***********************
+Adaptive Anderson mixing parameter for Rho: 6.487309374483625213e-01
+ANDERSON mixing, L2 norm of electron-density difference: 6.782671131073894077e-01
+ANDERSON mixing, L2 norm of Kinetic energy density difference: 3.197231295681775887e+00
+ANDERSON mixing, L2 norm of total density difference: 2.311096518409605505e+00
+density mixing, wall time: 0.195245s.
+
+Poisson solve for total electrostatic potential (rhoIn+b): Time for compute rhs: 8.665668000006121474e-03
+
+initial abs. residual: 1.224811697958630950e-02 , current abs. residual: 9.805797840113586565e-11 , nsteps: 792 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 4.117505139000002146e+00
+phiTot solve, wall time: 4.1328s.
+VEff Computation, wall time: 1.18805s.
+Beginning Chebyshev filter pass 1 for spin 1
+Hamiltonian Matrix Computation, wall time: 1.36682s.
+kPoint: 0
+upper bound of unwanted spectrum:  4.4260000000e+03
+lower bound of unwanted spectrum:  8.8575968475e-01
+Chebyshev polynomial degree: 69
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.685e-02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+L-2 Norm of residue   :
+eigen vector 0: 5.208875647307367176e-04
+eigen vector 1: 5.175489015471617391e-04
+eigen vector 2: 5.212825616568458973e-04
+eigen vector 3: 5.211692258745714715e-04
+eigen vector 4: 5.745139027863757327e-04
+eigen vector 5: 5.463394368478550513e-04
+eigen vector 6: 5.415156228624441390e-04
+eigen vector 7: 5.296519416751440182e-04
+eigen vector 8: 5.503902222096050505e-03
+eigen vector 9: 6.058145029322014458e-03
+eigen vector 10: 6.089485104584355449e-03
+eigen vector 11: 8.050120109142988936e-03
+eigen vector 12: 1.067378350311550504e-02
+eigen vector 13: 1.002746932292271700e-02
+eigen vector 14: 1.059508066107323412e-02
+eigen vector 15: 1.061172097618971397e-02
+eigen vector 16: 1.360892020108961722e-02
+eigen vector 17: 1.375910647240871469e-02
+eigen vector 18: 1.133425147688390568e-02
+eigen vector 19: 1.315384107319138123e-02
+eigen vector 20: 1.230192110212951183e-02
+eigen vector 21: 1.430728025084371767e-02
+eigen vector 22: 1.553305788364103997e-02
+eigen vector 23: 1.612958549952985335e-02
+eigen vector 24: 3.595348149215595035e-02
+eigen vector 25: 3.606388287282321498e-02
+eigen vector 26: 3.632530769924555147e-02
+eigen vector 27: 4.027717903046718756e-02
+eigen vector 28: 4.388779574457563060e-02
+eigen vector 29: 4.913315110749755243e-02
+eigen vector 30: 4.559939456054695056e-02
+eigen vector 31: 4.568857733111814090e-02
+eigen vector 32: 4.088165440841151632e-02
+eigen vector 33: 4.136074947073233726e-02
+eigen vector 34: 4.161755298734343134e-02
+eigen vector 35: 4.498645025015828025e-02
+eigen vector 36: 4.567978909233433998e-02
+eigen vector 37: 4.881099603159626266e-02
+eigen vector 38: 5.052606057700544107e-02
+eigen vector 39: 5.844605789907431070e-02
+eigen vector 40: 1.448024914429822674e-01
+eigen vector 41: 1.500699264493117469e-01
+eigen vector 42: 1.588584747179684065e-01
+eigen vector 43: 1.670587520433498563e-01
+
+eigen value   0: -1.508232564805028986e+00
+eigen value   1: -1.508039743840612124e+00
+eigen value   2: -1.507909730997157194e+00
+eigen value   3: -1.507499809628100040e+00
+eigen value   4: -1.475821805029538636e+00
+eigen value   5: -1.475277910304093387e+00
+eigen value   6: -1.475162080421243971e+00
+eigen value   7: -1.474896038607095061e+00
+eigen value   8: -5.093619721791982080e-01
+eigen value   9: -5.007699570345169882e-01
+eigen value  10: -5.003796444017888367e-01
+eigen value  11: -5.003406165686509199e-01
+eigen value  12: -8.510674105238971374e-03
+eigen value  13: -8.214781057822638163e-03
+eigen value  14: -6.324926039168814705e-03
+eigen value  15: -6.236090543628960980e-03
+eigen value  16: 8.004171041629488947e-02
+eigen value  17: 8.045416853899198251e-02
+eigen value  18: 8.527662714620258544e-02
+eigen value  19: 9.068951250938084296e-02
+eigen value  20: 9.132616310681131166e-02
+eigen value  21: 9.281471465561705325e-02
+eigen value  22: 9.354290914108664978e-02
+eigen value  23: 9.820201672630821110e-02
+eigen value  24: 4.654821367486426387e-01
+eigen value  25: 4.793320711108193244e-01
+eigen value  26: 4.794902165064783839e-01
+eigen value  27: 5.143882715444010323e-01
+eigen value  28: 5.662961824230364760e-01
+eigen value  29: 5.727532498194546351e-01
+eigen value  30: 5.747213542005288334e-01
+eigen value  31: 5.752144058942301186e-01
+eigen value  32: 6.237475933448811682e-01
+eigen value  33: 6.241457812788051562e-01
+eigen value  34: 6.249302408229204797e-01
+eigen value  35: 6.264726928749311252e-01
+eigen value  36: 6.270488579476951596e-01
+eigen value  37: 6.454130654098362285e-01
+eigen value  38: 6.463648333601765827e-01
+eigen value  39: 6.694785467456225714e-01
+eigen value  40: 8.792493058983519294e-01
+eigen value  41: 8.884575287200104921e-01
+eigen value  42: 8.959137938593475514e-01
+eigen value  43: 9.043879805435499630e-01
+
+Fermi energy constraint residual (bisection): 0.000000000000000000e+00
+Fermi energy constraint residual (Newton-Raphson): 0.000000000000000000e+00
+Fermi energy                                     : 3.012328442064052259e-01
+Maximum residual norm among all states with occupation number greater than 1e-3: 1.612958549952985335e-02
+Fermi Energy computed: 3.012328442064052259e-01
+Time for compute rho on Device: 2.258087840000086999e-01
+compute rho, wall time: 0.245842s.
+
+number of electrons: 4.799999996975357419e+01
+***********************Self-Consistent-Field Iteration:  4 complete**********************
+Wall time for the above scf iteration: 8.453029172000000813e+00 seconds
+Number of Chebyshev filtered subspace iterations: 1
+
+************************Begin Self-Consistent-Field Iteration:  5 ***********************
+Adaptive Anderson mixing parameter for Rho: 5.770271893256759821e-01
+ANDERSON mixing, L2 norm of electron-density difference: 2.985920395314492840e-02
+ANDERSON mixing, L2 norm of Kinetic energy density difference: 7.328148685621863057e-02
+ANDERSON mixing, L2 norm of total density difference: 5.595421510741460658e-02
+density mixing, wall time: 0.244825s.
+
+Poisson solve for total electrostatic potential (rhoIn+b): Time for compute rhs: 8.689478999997390929e-03
+
+initial abs. residual: 1.133042260827226907e-03 , current abs. residual: 8.878301075494531604e-11 , nsteps: 711 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 3.685586260999997421e+00
+phiTot solve, wall time: 3.70089s.
+VEff Computation, wall time: 1.1858s.
+Beginning Chebyshev filter pass 1 for spin 1
+Hamiltonian Matrix Computation, wall time: 1.36977s.
+kPoint: 0
+upper bound of unwanted spectrum:  4.4260000000e+03
+lower bound of unwanted spectrum:  9.0438798054e-01
+Chebyshev polynomial degree: 69
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.687e-02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+L-2 Norm of residue   :
+eigen vector 0: 7.731071400390262291e-05
+eigen vector 1: 7.832895215226289031e-05
+eigen vector 2: 8.132198781554649924e-05
+eigen vector 3: 8.093064609760725872e-05
+eigen vector 4: 7.542190153781291732e-05
+eigen vector 5: 7.432964437846379508e-05
+eigen vector 6: 7.352354618734615861e-05
+eigen vector 7: 7.202352003692858383e-05
+eigen vector 8: 6.136029880622523346e-04
+eigen vector 9: 7.262645831780377729e-04
+eigen vector 10: 6.906557543596250929e-04
+eigen vector 11: 1.043498202363377482e-03
+eigen vector 12: 2.352912881756235274e-03
+eigen vector 13: 2.514108223582779602e-03
+eigen vector 14: 2.485012261334850012e-03
+eigen vector 15: 2.478851997336098921e-03
+eigen vector 16: 3.724129742542416511e-03
+eigen vector 17: 3.823044294233534941e-03
+eigen vector 18: 2.874531187797262598e-03
+eigen vector 19: 3.708085661410005611e-03
+eigen vector 20: 3.177425902398223201e-03
+eigen vector 21: 3.920077548613728341e-03
+eigen vector 22: 4.574375272721863638e-03
+eigen vector 23: 4.527459426599320276e-03
+eigen vector 24: 1.499319678923361453e-02
+eigen vector 25: 1.503964174844188255e-02
+eigen vector 26: 1.512938163775929754e-02
+eigen vector 27: 1.773998611323650276e-02
+eigen vector 28: 2.196471619010111412e-02
+eigen vector 29: 2.488541313138942918e-02
+eigen vector 30: 2.318233246215733664e-02
+eigen vector 31: 2.316246170232603291e-02
+eigen vector 32: 2.328836578998857293e-02
+eigen vector 33: 2.353365250970886058e-02
+eigen vector 34: 2.326658252006699734e-02
+eigen vector 35: 2.526755615056471699e-02
+eigen vector 36: 2.571211221169577080e-02
+eigen vector 37: 2.879985495098782294e-02
+eigen vector 38: 2.934962822159460985e-02
+eigen vector 39: 3.500351541449554099e-02
+eigen vector 40: 1.273769731497979563e-01
+eigen vector 41: 1.347026666978789478e-01
+eigen vector 42: 1.435278324122390425e-01
+eigen vector 43: 1.524523002675235162e-01
+
+eigen value   0: -1.511708326425555304e+00
+eigen value   1: -1.511670503120101428e+00
+eigen value   2: -1.511569522852928671e+00
+eigen value   3: -1.511245381317025904e+00
+eigen value   4: -1.474373947172585630e+00
+eigen value   5: -1.473839662432403719e+00
+eigen value   6: -1.473797385024590900e+00
+eigen value   7: -1.473514141730888127e+00
+eigen value   8: -5.033696144327672872e-01
+eigen value   9: -4.943831452910433799e-01
+eigen value  10: -4.937972324073169883e-01
+eigen value  11: -4.915170306242229725e-01
+eigen value  12: -4.413939533439814426e-03
+eigen value  13: -3.776977620896209385e-03
+eigen value  14: -2.126647660409696286e-03
+eigen value  15: -1.958246839483009441e-03
+eigen value  16: 8.613609037332156659e-02
+eigen value  17: 8.673560508927211088e-02
+eigen value  18: 9.080788571187987934e-02
+eigen value  19: 9.650911160869460326e-02
+eigen value  20: 9.730896453582175976e-02
+eigen value  21: 9.969472382261400367e-02
+eigen value  22: 9.997316819896366613e-02
+eigen value  23: 1.052611443605462604e-01
+eigen value  24: 4.669544370911302700e-01
+eigen value  25: 4.811182415527770484e-01
+eigen value  26: 4.814763495711446573e-01
+eigen value  27: 5.166686157993126693e-01
+eigen value  28: 5.669258076922959466e-01
+eigen value  29: 5.740138924476295701e-01
+eigen value  30: 5.757275041274658722e-01
+eigen value  31: 5.765607414843054723e-01
+eigen value  32: 6.234288053013519182e-01
+eigen value  33: 6.242042780444392314e-01
+eigen value  34: 6.252693108371955022e-01
+eigen value  35: 6.260266199571702384e-01
+eigen value  36: 6.262351282148219678e-01
+eigen value  37: 6.452338405109185882e-01
+eigen value  38: 6.461345736840479193e-01
+eigen value  39: 6.700903582546738901e-01
+eigen value  40: 8.786035927673970791e-01
+eigen value  41: 8.877891562719925078e-01
+eigen value  42: 8.953279120772834609e-01
+eigen value  43: 9.035864458528003462e-01
+
+Fermi energy constraint residual (bisection): 0.000000000000000000e+00
+Fermi energy constraint residual (Newton-Raphson): 0.000000000000000000e+00
+Fermi energy                                     : 2.997627527832114058e-01
+Maximum residual norm among all states with occupation number greater than 1e-3: 4.574375272721863638e-03
+Fermi Energy computed: 2.997627527832114058e-01
+Time for compute rho on Device: 2.258220269999924312e-01
+compute rho, wall time: 0.253605s.
+
+number of electrons: 4.799999996811670400e+01
+***********************Self-Consistent-Field Iteration:  5 complete**********************
+Wall time for the above scf iteration: 8.070053010000000526e+00 seconds
+Number of Chebyshev filtered subspace iterations: 1
+
+************************Begin Self-Consistent-Field Iteration:  6 ***********************
+Adaptive Anderson mixing parameter for Rho: 5.370301179823131488e-01
+ANDERSON mixing, L2 norm of electron-density difference: 7.780563506536611156e-03
+ANDERSON mixing, L2 norm of Kinetic energy density difference: 3.385330884268373391e-02
+ANDERSON mixing, L2 norm of total density difference: 2.456200000078757537e-02
+density mixing, wall time: 0.29828s.
+
+Poisson solve for total electrostatic potential (rhoIn+b): Time for compute rhs: 8.676575000009734140e-03
+
+initial abs. residual: 3.256791328992059598e-04 , current abs. residual: 9.627177581703419979e-11 , nsteps: 642 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 3.319905330000011645e+00
+phiTot solve, wall time: 3.33531s.
+VEff Computation, wall time: 1.19923s.
+Beginning Chebyshev filter pass 1 for spin 1
+Hamiltonian Matrix Computation, wall time: 1.30046s.
+kPoint: 0
+upper bound of unwanted spectrum:  4.4260000000e+03
+lower bound of unwanted spectrum:  9.0358644585e-01
+Chebyshev polynomial degree: 69
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.701e-02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+L-2 Norm of residue   :
+eigen vector 0: 3.576396998142495682e-05
+eigen vector 1: 3.605666015049057560e-05
+eigen vector 2: 3.641507654983164159e-05
+eigen vector 3: 3.641950689261780300e-05
+eigen vector 4: 3.366760115743394686e-05
+eigen vector 5: 3.376442691757933575e-05
+eigen vector 6: 3.381005291395459327e-05
+eigen vector 7: 3.397676475917220292e-05
+eigen vector 8: 1.319032512725328650e-04
+eigen vector 9: 1.435967769533611166e-04
+eigen vector 10: 1.670522797923289801e-04
+eigen vector 11: 1.762690367753929005e-04
+eigen vector 12: 6.988492987752829193e-04
+eigen vector 13: 7.442711070487742671e-04
+eigen vector 14: 7.452956246837643371e-04
+eigen vector 15: 7.614054947720303584e-04
+eigen vector 16: 1.077194486935706234e-03
+eigen vector 17: 1.096708234136677769e-03
+eigen vector 18: 8.441013688253646598e-04
+eigen vector 19: 1.129941394934020791e-03
+eigen vector 20: 9.471828942357893386e-04
+eigen vector 21: 1.141607678585848315e-03
+eigen vector 22: 1.381856184395522389e-03
+eigen vector 23: 1.307731212449879648e-03
+eigen vector 24: 6.689287367286331915e-03
+eigen vector 25: 6.788751877301868291e-03
+eigen vector 26: 6.800568103598119557e-03
+eigen vector 27: 8.395515483586182479e-03
+eigen vector 28: 1.113512209854641312e-02
+eigen vector 29: 1.298000821989303034e-02
+eigen vector 30: 1.201199115382306330e-02
+eigen vector 31: 1.195589557718939287e-02
+eigen vector 32: 1.325038746928557803e-02
+eigen vector 33: 1.338993676485972402e-02
+eigen vector 34: 1.305101828644299709e-02
+eigen vector 35: 1.426097489471241792e-02
+eigen vector 36: 1.445838661643045545e-02
+eigen vector 37: 1.698458173343884645e-02
+eigen vector 38: 1.719245119842089525e-02
+eigen vector 39: 2.134706084386746652e-02
+eigen vector 40: 1.140039167327707853e-01
+eigen vector 41: 1.226251417836438234e-01
+eigen vector 42: 1.317431469030368452e-01
+eigen vector 43: 1.416664864854875749e-01
+
+eigen value   0: -1.510753349756196462e+00
+eigen value   1: -1.510713192425761298e+00
+eigen value   2: -1.510629848811205322e+00
+eigen value   3: -1.510456400366178009e+00
+eigen value   4: -1.473599664934467590e+00
+eigen value   5: -1.473060243709316319e+00
+eigen value   6: -1.473044606885372199e+00
+eigen value   7: -1.472775582822396512e+00
+eigen value   8: -5.036295136237394221e-01
+eigen value   9: -4.940457098787387480e-01
+eigen value  10: -4.939020882518410649e-01
+eigen value  11: -4.918250968562308811e-01
+eigen value  12: -4.409649303323494654e-03
+eigen value  13: -3.785438364879712293e-03
+eigen value  14: -2.155466230943343855e-03
+eigen value  15: -2.126397629883315567e-03
+eigen value  16: 8.592728023822396310e-02
+eigen value  17: 8.643671649919228150e-02
+eigen value  18: 9.072876653025953309e-02
+eigen value  19: 9.657092237511369359e-02
+eigen value  20: 9.738002564798832472e-02
+eigen value  21: 9.940476204994595777e-02
+eigen value  22: 1.000324651639468015e-01
+eigen value  23: 1.051344418800226194e-01
+eigen value  24: 4.672433702155073254e-01
+eigen value  25: 4.814118872948960903e-01
+eigen value  26: 4.816027219483370869e-01
+eigen value  27: 5.168878867704430613e-01
+eigen value  28: 5.667305456148811205e-01
+eigen value  29: 5.739045423337610918e-01
+eigen value  30: 5.757047452594166170e-01
+eigen value  31: 5.763526097149519467e-01
+eigen value  32: 6.232056202696495406e-01
+eigen value  33: 6.239857931524889212e-01
+eigen value  34: 6.252000350320797706e-01
+eigen value  35: 6.257460169640274295e-01
+eigen value  36: 6.258989564057448884e-01
+eigen value  37: 6.450199334066740731e-01
+eigen value  38: 6.458104558386761340e-01
+eigen value  39: 6.695309528160897639e-01
+eigen value  40: 8.770900685259357399e-01
+eigen value  41: 8.862165849729826128e-01
+eigen value  42: 8.938185670740786959e-01
+eigen value  43: 9.020866532126521342e-01
+
+Fermi energy constraint residual (bisection): 0.000000000000000000e+00
+Fermi energy constraint residual (Newton-Raphson): 0.000000000000000000e+00
+Fermi energy                                     : 2.988766524704399852e-01
+Maximum residual norm among all states with occupation number greater than 1e-3: 1.381856184395522389e-03
+Fermi Energy computed: 2.988766524704399852e-01
+Time for compute rho on Device: 2.263733609999860619e-01
+compute rho, wall time: 0.260498s.
+
+number of electrons: 4.799999996789479439e+01
+***********************Self-Consistent-Field Iteration:  6 complete**********************
+Wall time for the above scf iteration: 7.722202079999999746e+00 seconds
+Number of Chebyshev filtered subspace iterations: 1
+
+************************Begin Self-Consistent-Field Iteration:  7 ***********************
+Adaptive Anderson mixing parameter for Rho: 5.608818928369923018e-01
+ANDERSON mixing, L2 norm of electron-density difference: 5.172135286367819662e-03
+ANDERSON mixing, L2 norm of Kinetic energy density difference: 2.290984190425798470e-02
+ANDERSON mixing, L2 norm of total density difference: 1.660740556948294561e-02
+density mixing, wall time: 0.353217s.
+
+Poisson solve for total electrostatic potential (rhoIn+b): Time for compute rhs: 8.759067999989156306e-03
+
+initial abs. residual: 2.446519204096359035e-04 , current abs. residual: 9.821445212463016608e-11 , nsteps: 649 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 3.338545766999999387e+00
+phiTot solve, wall time: 3.35395s.
+VEff Computation, wall time: 1.19407s.
+Beginning Chebyshev filter pass 1 for spin 1
+Hamiltonian Matrix Computation, wall time: 1.35579s.
+kPoint: 0
+upper bound of unwanted spectrum:  4.4270000000e+03
+lower bound of unwanted spectrum:  9.0208665321e-01
+Chebyshev polynomial degree: 69
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.674e-02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+L-2 Norm of residue   :
+eigen vector 0: 2.985691583785665961e-05
+eigen vector 1: 3.055068052875988774e-05
+eigen vector 2: 2.989866670150723122e-05
+eigen vector 3: 3.132665803773394006e-05
+eigen vector 4: 2.661085040746782797e-05
+eigen vector 5: 2.657061413473316800e-05
+eigen vector 6: 2.673543325066367825e-05
+eigen vector 7: 2.693100357608563546e-05
+eigen vector 8: 9.146511917906412518e-05
+eigen vector 9: 1.082351856261608281e-04
+eigen vector 10: 9.660358920073884071e-05
+eigen vector 11: 1.203581793558230692e-04
+eigen vector 12: 4.212674263827441792e-04
+eigen vector 13: 4.634973967282448172e-04
+eigen vector 14: 4.878293147090904469e-04
+eigen vector 15: 4.715408677795061864e-04
+eigen vector 16: 3.978641829437761738e-04
+eigen vector 17: 3.979852603267419937e-04
+eigen vector 18: 3.523886073355209331e-04
+eigen vector 19: 4.081933747500936412e-04
+eigen vector 20: 3.898975345622797471e-04
+eigen vector 21: 4.435678740539503824e-04
+eigen vector 22: 4.891356908512888534e-04
+eigen vector 23: 4.857272497828968739e-04
+eigen vector 24: 3.590164332237523806e-03
+eigen vector 25: 3.625762032956302006e-03
+eigen vector 26: 3.598187664093026750e-03
+eigen vector 27: 4.372625233345286445e-03
+eigen vector 28: 6.223239744065715492e-03
+eigen vector 29: 7.338041782764635236e-03
+eigen vector 30: 6.784348458892875029e-03
+eigen vector 31: 6.741587011902033452e-03
+eigen vector 32: 8.095024160161562107e-03
+eigen vector 33: 8.137422251174942014e-03
+eigen vector 34: 7.959401382637034533e-03
+eigen vector 35: 8.597191507417367359e-03
+eigen vector 36: 8.720118845482452072e-03
+eigen vector 37: 1.055139618683867408e-02
+eigen vector 38: 1.065459523379263737e-02
+eigen vector 39: 1.361005625094694436e-02
+eigen vector 40: 1.039764979886084600e-01
+eigen vector 41: 1.135770988863305936e-01
+eigen vector 42: 1.231088833102466779e-01
+eigen vector 43: 1.340306511658327648e-01
+
+eigen value   0: -1.509894890440976134e+00
+eigen value   1: -1.509848179239924315e+00
+eigen value   2: -1.509831762544890932e+00
+eigen value   3: -1.509688286075867802e+00
+eigen value   4: -1.472990285556550205e+00
+eigen value   5: -1.472450461633613150e+00
+eigen value   6: -1.472434238883167490e+00
+eigen value   7: -1.472178793908580419e+00
+eigen value   8: -5.041710310876338363e-01
+eigen value   9: -4.949079145893728326e-01
+eigen value  10: -4.947788595341491291e-01
+eigen value  11: -4.927579267042742628e-01
+eigen value  12: -4.795086113064856576e-03
+eigen value  13: -4.281322492477321676e-03
+eigen value  14: -2.582785159053641987e-03
+eigen value  15: -2.555287374322294351e-03
+eigen value  16: 8.526655649784538327e-02
+eigen value  17: 8.578936058914236884e-02
+eigen value  18: 9.013978486062781958e-02
+eigen value  19: 9.578565577147293841e-02
+eigen value  20: 9.658684578506010476e-02
+eigen value  21: 9.864508796492352238e-02
+eigen value  22: 9.911335670463104763e-02
+eigen value  23: 1.043055893002808737e-01
+eigen value  24: 4.672988536496389123e-01
+eigen value  25: 4.814206276138599527e-01
+eigen value  26: 4.816216065762499721e-01
+eigen value  27: 5.168257315137457786e-01
+eigen value  28: 5.666063518455057846e-01
+eigen value  29: 5.737696909559080183e-01
+eigen value  30: 5.754520283545422332e-01
+eigen value  31: 5.761618207518174328e-01
+eigen value  32: 6.231483692765710236e-01
+eigen value  33: 6.239098591638166935e-01
+eigen value  34: 6.252153064151674267e-01
+eigen value  35: 6.256064286443666633e-01
+eigen value  36: 6.258178275940784463e-01
+eigen value  37: 6.448961097744421167e-01
+eigen value  38: 6.457079687477602636e-01
+eigen value  39: 6.692114698771256531e-01
+eigen value  40: 8.756818764131137911e-01
+eigen value  41: 8.847143469901909141e-01
+eigen value  42: 8.924594022724178233e-01
+eigen value  43: 9.008690374504632059e-01
+
+Fermi energy constraint residual (bisection): 0.000000000000000000e+00
+Fermi energy constraint residual (Newton-Raphson): 0.000000000000000000e+00
+Fermi energy                                     : 2.981780554776033432e-01
+Maximum residual norm among all states with occupation number greater than 1e-3: 4.891356908512888534e-04
+Fermi Energy computed: 2.981780554776033432e-01
+Time for compute rho on Device: 2.279653519999840228e-01
+compute rho, wall time: 0.253884s.
+
+number of electrons: 4.799999996748829290e+01
+***********************Self-Consistent-Field Iteration:  7 complete**********************
+Wall time for the above scf iteration: 7.830029444000000005e+00 seconds
+Number of Chebyshev filtered subspace iterations: 1
+
+************************Begin Self-Consistent-Field Iteration:  8 ***********************
+Adaptive Anderson mixing parameter for Rho: 5.288521363694165256e-01
+ANDERSON mixing, L2 norm of electron-density difference: 1.411249831717990323e-03
+ANDERSON mixing, L2 norm of Kinetic energy density difference: 5.090511581225588313e-03
+ANDERSON mixing, L2 norm of total density difference: 3.735300138283127128e-03
+density mixing, wall time: 0.413118s.
+
+Poisson solve for total electrostatic potential (rhoIn+b): Time for compute rhs: 8.793935999989344054e-03
+
+initial abs. residual: 2.732302348381783881e-05 , current abs. residual: 9.539856685506893017e-11 , nsteps: 596 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 3.067919996999989962e+00
+phiTot solve, wall time: 3.08344s.
+VEff Computation, wall time: 1.19441s.
+Beginning Chebyshev filter pass 1 for spin 1
+Hamiltonian Matrix Computation, wall time: 1.39804s.
+kPoint: 0
+upper bound of unwanted spectrum:  4.4270000000e+03
+lower bound of unwanted spectrum:  9.0086903745e-01
+Chebyshev polynomial degree: 69
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.675e-02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+L-2 Norm of residue   :
+eigen vector 0: 6.393581802879380209e-06
+eigen vector 1: 6.683802163623509184e-06
+eigen vector 2: 6.600943124635962425e-06
+eigen vector 3: 6.958806898167518988e-06
+eigen vector 4: 5.216903566197609816e-06
+eigen vector 5: 5.271270817089302847e-06
+eigen vector 6: 5.278798009723733800e-06
+eigen vector 7: 5.329044132613907172e-06
+eigen vector 8: 2.362282919183275527e-05
+eigen vector 9: 2.433231748802210234e-05
+eigen vector 10: 2.949217040087167787e-05
+eigen vector 11: 2.804289020559294634e-05
+eigen vector 12: 1.498499207127802356e-04
+eigen vector 13: 1.627443122765597123e-04
+eigen vector 14: 1.645579624661464035e-04
+eigen vector 15: 1.747161310358605736e-04
+eigen vector 16: 1.206100276537972875e-04
+eigen vector 17: 1.184503320363365690e-04
+eigen vector 18: 1.072738310789233325e-04
+eigen vector 19: 1.327693893338371446e-04
+eigen vector 20: 1.221561814362800090e-04
+eigen vector 21: 1.369391205706828980e-04
+eigen vector 22: 1.626431716506328024e-04
+eigen vector 23: 1.550557737722332158e-04
+eigen vector 24: 1.700770950762540415e-03
+eigen vector 25: 1.740613924746693079e-03
+eigen vector 26: 1.715342392427608980e-03
+eigen vector 27: 2.162624220062709952e-03
+eigen vector 28: 3.284426851864711595e-03
+eigen vector 29: 3.962340704912033218e-03
+eigen vector 30: 3.648599840534152896e-03
+eigen vector 31: 3.614008560505707537e-03
+eigen vector 32: 4.754539745712861587e-03
+eigen vector 33: 4.751347375220270168e-03
+eigen vector 34: 4.637116752168108334e-03
+eigen vector 35: 5.019879424715430020e-03
+eigen vector 36: 5.120704484870923154e-03
+eigen vector 37: 6.387516097484293408e-03
+eigen vector 38: 6.448780364536046625e-03
+eigen vector 39: 8.543897376372313474e-03
+eigen vector 40: 9.512376271130720817e-02
+eigen vector 41: 1.054760466851901030e-01
+eigen vector 42: 1.154586475538545987e-01
+eigen vector 43: 1.274775129449879085e-01
+
+eigen value   0: -1.509872129734155743e+00
+eigen value   1: -1.509836602916945214e+00
+eigen value   2: -1.509824149592458697e+00
+eigen value   3: -1.509677444376980704e+00
+eigen value   4: -1.472918923220949639e+00
+eigen value   5: -1.472375047237349799e+00
+eigen value   6: -1.472367233861448632e+00
+eigen value   7: -1.472108207915875155e+00
+eigen value   8: -5.042296941278477940e-01
+eigen value   9: -4.947617622787415237e-01
+eigen value  10: -4.946854236763336132e-01
+eigen value  11: -4.926961014506827663e-01
+eigen value  12: -4.745748917481946473e-03
+eigen value  13: -4.207998715103712477e-03
+eigen value  14: -2.557080363365163683e-03
+eigen value  15: -2.530888752189234311e-03
+eigen value  16: 8.526802143839652681e-02
+eigen value  17: 8.576973790489356153e-02
+eigen value  18: 9.015547478163281336e-02
+eigen value  19: 9.588751068847058134e-02
+eigen value  20: 9.669225174480439167e-02
+eigen value  21: 9.867086208076286669e-02
+eigen value  22: 9.924164191803137858e-02
+eigen value  23: 1.043828938851489863e-01
+eigen value  24: 4.673587301765037560e-01
+eigen value  25: 4.815110295079671476e-01
+eigen value  26: 4.816608260784596696e-01
+eigen value  27: 5.169263465226672238e-01
+eigen value  28: 5.665539474892025140e-01
+eigen value  29: 5.737740688343887507e-01
+eigen value  30: 5.754812535974085375e-01
+eigen value  31: 5.761412149586391251e-01
+eigen value  32: 6.230890802379110971e-01
+eigen value  33: 6.238696134370270707e-01
+eigen value  34: 6.251923963480104929e-01
+eigen value  35: 6.255679764019171918e-01
+eigen value  36: 6.257489624872732970e-01
+eigen value  37: 6.448620285049563305e-01
+eigen value  38: 6.456456652332134283e-01
+eigen value  39: 6.691281716743906482e-01
+eigen value  40: 8.745364018425733077e-01
+eigen value  41: 8.834321527497478455e-01
+eigen value  42: 8.914470888651506719e-01
+eigen value  43: 9.000045975342572113e-01
+
+Fermi energy constraint residual (bisection): 0.000000000000000000e+00
+Fermi energy constraint residual (Newton-Raphson): 0.000000000000000000e+00
+Fermi energy                                     : 2.975354157171539726e-01
+Maximum residual norm among all states with occupation number greater than 1e-3: 1.747161310358605736e-04
+Fermi Energy computed: 2.975354157171539726e-01
+Time for compute rho on Device: 2.257822630000134723e-01
+compute rho, wall time: 0.248149s.
+
+number of electrons: 4.799999996748422859e+01
+***********************Self-Consistent-Field Iteration:  8 complete**********************
+Wall time for the above scf iteration: 7.632827523999999642e+00 seconds
+Number of Chebyshev filtered subspace iterations: 1
+
+************************Begin Self-Consistent-Field Iteration:  9 ***********************
+Adaptive Anderson mixing parameter for Rho: 5.303371323017169736e-01
+ANDERSON mixing, L2 norm of electron-density difference: 5.297207455376094212e-04
+ANDERSON mixing, L2 norm of Kinetic energy density difference: 1.260572140717604837e-03
+ANDERSON mixing, L2 norm of total density difference: 9.668625006189570693e-04
+density mixing, wall time: 0.497217s.
+
+Poisson solve for total electrostatic potential (rhoIn+b): Time for compute rhs: 8.795587000008708856e-03
+
+initial abs. residual: 3.637205357276300304e-05 , current abs. residual: 9.789187225980281795e-11 , nsteps: 548 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 2.824501890999982834e+00
+phiTot solve, wall time: 2.84001s.
+VEff Computation, wall time: 1.19428s.
+Beginning Chebyshev filter pass 1 for spin 1
+Hamiltonian Matrix Computation, wall time: 1.34493s.
+kPoint: 0
+upper bound of unwanted spectrum:  4.4280000000e+03
+lower bound of unwanted spectrum:  9.0000459753e-01
+Chebyshev polynomial degree: 69
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.676e-02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+L-2 Norm of residue   :
+eigen vector 0: 6.795279767926603176e-06
+eigen vector 1: 7.154953639346080894e-06
+eigen vector 2: 7.172992191144955207e-06
+eigen vector 3: 7.504213151788148947e-06
+eigen vector 4: 5.575637217857378012e-06
+eigen vector 5: 5.590435050768043486e-06
+eigen vector 6: 5.705231825937200197e-06
+eigen vector 7: 5.736122437531639370e-06
+eigen vector 8: 2.156817376904650259e-05
+eigen vector 9: 2.155054634692222062e-05
+eigen vector 10: 2.296880808820546893e-05
+eigen vector 11: 2.418715415678537360e-05
+eigen vector 12: 1.199940831405353126e-04
+eigen vector 13: 1.310369299198678992e-04
+eigen vector 14: 1.348338690255116823e-04
+eigen vector 15: 1.436220516813279877e-04
+eigen vector 16: 6.758476482735480519e-05
+eigen vector 17: 6.531161373681874352e-05
+eigen vector 18: 6.124935798318340279e-05
+eigen vector 19: 6.794439536540343287e-05
+eigen vector 20: 6.687141155601651100e-05
+eigen vector 21: 7.155725504650991880e-05
+eigen vector 22: 7.908564390409283875e-05
+eigen vector 23: 8.131354391842822709e-05
+eigen vector 24: 1.002973750067709001e-03
+eigen vector 25: 1.034154210988790477e-03
+eigen vector 26: 1.003340718553657682e-03
+eigen vector 27: 1.201421470005879745e-03
+eigen vector 28: 1.852985565834306845e-03
+eigen vector 29: 2.260465012053822914e-03
+eigen vector 30: 2.067980819171449068e-03
+eigen vector 31: 2.046824563705692407e-03
+eigen vector 32: 2.910578004399472143e-03
+eigen vector 33: 2.884348004103625112e-03
+eigen vector 34: 2.843889470990730410e-03
+eigen vector 35: 3.041446906228522512e-03
+eigen vector 36: 3.119990183768001687e-03
+eigen vector 37: 3.976237373742116769e-03
+eigen vector 38: 4.015156373757508210e-03
+eigen vector 39: 5.459897641493900548e-03
+eigen vector 40: 8.753594730956940073e-02
+eigen vector 41: 9.848039485450635344e-02
+eigen vector 42: 1.089602180272753323e-01
+eigen vector 43: 1.220340968053519465e-01
+
+eigen value   0: -1.509784706246151131e+00
+eigen value   1: -1.509747180932972999e+00
+eigen value   2: -1.509746381272653704e+00
+eigen value   3: -1.509593765961040779e+00
+eigen value   4: -1.472828345157213503e+00
+eigen value   5: -1.472282034086904279e+00
+eigen value   6: -1.472278424922256912e+00
+eigen value   7: -1.472017363291980185e+00
+eigen value   8: -5.041822247278203717e-01
+eigen value   9: -4.947638583009941748e-01
+eigen value  10: -4.947136465112298431e-01
+eigen value  11: -4.927425200365131430e-01
+eigen value  12: -4.722445235706138229e-03
+eigen value  13: -4.214950748204723298e-03
+eigen value  14: -2.546339587321638266e-03
+eigen value  15: -2.524089404049652870e-03
+eigen value  16: 8.527507559547232996e-02
+eigen value  17: 8.577690822768817280e-02
+eigen value  18: 9.018140327572317372e-02
+eigen value  19: 9.587334848424439171e-02
+eigen value  20: 9.667814031477788006e-02
+eigen value  21: 9.864982142580236424e-02
+eigen value  22: 9.920215926958320107e-02
+eigen value  23: 1.043474044796395273e-01
+eigen value  24: 4.674056607292922938e-01
+eigen value  25: 4.815874144853667937e-01
+eigen value  26: 4.817309115338233028e-01
+eigen value  27: 5.170138470972828193e-01
+eigen value  28: 5.665464854722223054e-01
+eigen value  29: 5.737731244557117138e-01
+eigen value  30: 5.754584805037925577e-01
+eigen value  31: 5.761258123472261516e-01
+eigen value  32: 6.230683238196572660e-01
+eigen value  33: 6.238494416174301671e-01
+eigen value  34: 6.251794105286230252e-01
+eigen value  35: 6.255372965517852490e-01
+eigen value  36: 6.257242533523987849e-01
+eigen value  37: 6.448385150741221539e-01
+eigen value  38: 6.456220011235493939e-01
+eigen value  39: 6.690782350857408245e-01
+eigen value  40: 8.735094429786096626e-01
+eigen value  41: 8.822332812755921960e-01
+eigen value  42: 8.905784469959754368e-01
+eigen value  43: 8.992732212088360155e-01
+
+Fermi energy constraint residual (bisection): 0.000000000000000000e+00
+Fermi energy constraint residual (Newton-Raphson): 0.000000000000000000e+00
+Fermi energy                                     : 2.970087393450892010e-01
+Maximum residual norm among all states with occupation number greater than 1e-3: 1.436220516813279877e-04
+Fermi Energy computed: 2.970087393450892010e-01
+Time for compute rho on Device: 2.266578870000159895e-01
+compute rho, wall time: 0.25897s.
+
+number of electrons: 4.799999996743242292e+01
+***********************Self-Consistent-Field Iteration:  9 complete**********************
+Wall time for the above scf iteration: 7.469420276000000136e+00 seconds
+Number of Chebyshev filtered subspace iterations: 1
+
+************************Begin Self-Consistent-Field Iteration: 10 ***********************
+Adaptive Anderson mixing parameter for Rho: 5.066871115642607171e-01
+ANDERSON mixing, L2 norm of electron-density difference: 1.487640821205760057e-04
+ANDERSON mixing, L2 norm of Kinetic energy density difference: 5.990244174568813218e-04
+ANDERSON mixing, L2 norm of total density difference: 4.364407203955272103e-04
+density mixing, wall time: 0.564853s.
+
+Poisson solve for total electrostatic potential (rhoIn+b): Time for compute rhs: 8.692523999997092687e-03
+
+initial abs. residual: 4.622711897552459531e-06 , current abs. residual: 9.879446390879076877e-11 , nsteps: 524 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 2.704185716000012007e+00
+phiTot solve, wall time: 2.7196s.
+VEff Computation, wall time: 1.19463s.
+Beginning Chebyshev filter pass 1 for spin 1
+Hamiltonian Matrix Computation, wall time: 1.28902s.
+kPoint: 0
+upper bound of unwanted spectrum:  4.4280000000e+03
+lower bound of unwanted spectrum:  8.9927322121e-01
+Chebyshev polynomial degree: 69
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.777e-02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+L-2 Norm of residue   :
+eigen vector 0: 1.687217626992555015e-06
+eigen vector 1: 1.817116986634282551e-06
+eigen vector 2: 1.803266805577645690e-06
+eigen vector 3: 1.902969958214373775e-06
+eigen vector 4: 1.277071204892982751e-06
+eigen vector 5: 1.287956401150549645e-06
+eigen vector 6: 1.326980885528676430e-06
+eigen vector 7: 1.337884154241877293e-06
+eigen vector 8: 7.021940308651227467e-06
+eigen vector 9: 6.922874545293871008e-06
+eigen vector 10: 7.219768345513370306e-06
+eigen vector 11: 7.808245294215868283e-06
+eigen vector 12: 4.528506188352533345e-05
+eigen vector 13: 4.803799253673274181e-05
+eigen vector 14: 5.007077030541583500e-05
+eigen vector 15: 5.383521523906005708e-05
+eigen vector 16: 2.350809306105579194e-05
+eigen vector 17: 2.248570239094587758e-05
+eigen vector 18: 2.122194499618431374e-05
+eigen vector 19: 2.383113107902610150e-05
+eigen vector 20: 2.207978877241567576e-05
+eigen vector 21: 2.504623576420426511e-05
+eigen vector 22: 2.863303159507257174e-05
+eigen vector 23: 2.960518265867704475e-05
+eigen vector 24: 4.903942034365215428e-04
+eigen vector 25: 5.160871624420208066e-04
+eigen vector 26: 4.981019754726100568e-04
+eigen vector 27: 6.140839375281635778e-04
+eigen vector 28: 9.992744340612004766e-04
+eigen vector 29: 1.239256707661129343e-03
+eigen vector 30: 1.128317152760530129e-03
+eigen vector 31: 1.117262697663529104e-03
+eigen vector 32: 1.733690355737565244e-03
+eigen vector 33: 1.704929833025536348e-03
+eigen vector 34: 1.682789356020449739e-03
+eigen vector 35: 1.801031288937220967e-03
+eigen vector 36: 1.861063558693939893e-03
+eigen vector 37: 2.430447807564230407e-03
+eigen vector 38: 2.460321242851981269e-03
+eigen vector 39: 3.464467558439415090e-03
+eigen vector 40: 8.084631090068625237e-02
+eigen vector 41: 9.224378772418304062e-02
+eigen vector 42: 1.032495059452816777e-01
+eigen vector 43: 1.173694412421039807e-01
+
+eigen value   0: -1.509782869308874398e+00
+eigen value   1: -1.509745213891891868e+00
+eigen value   2: -1.509744701946240442e+00
+eigen value   3: -1.509591906983833054e+00
+eigen value   4: -1.472815989703191830e+00
+eigen value   5: -1.472269540034859769e+00
+eigen value   6: -1.472266427429633096e+00
+eigen value   7: -1.472005199578081847e+00
+eigen value   8: -5.041836136389493683e-01
+eigen value   9: -4.947479276906064372e-01
+eigen value  10: -4.947057015476292730e-01
+eigen value  11: -4.926937917695240476e-01
+eigen value  12: -4.716708712160377556e-03
+eigen value  13: -4.196515469704497139e-03
+eigen value  14: -2.532145538905670058e-03
+eigen value  15: -2.511874443933142294e-03
+eigen value  16: 8.528680096659467524e-02
+eigen value  17: 8.579081749879058361e-02
+eigen value  18: 9.018329036352276673e-02
+eigen value  19: 9.588312246027962116e-02
+eigen value  20: 9.668920608769866754e-02
+eigen value  21: 9.867595579336718714e-02
+eigen value  22: 9.922474219447451060e-02
+eigen value  23: 1.043783659592107949e-01
+eigen value  24: 4.674306835203982935e-01
+eigen value  25: 4.816139975686965502e-01
+eigen value  26: 4.817571491816852736e-01
+eigen value  27: 5.170352509890264736e-01
+eigen value  28: 5.665378459581209558e-01
+eigen value  29: 5.737828616566542639e-01
+eigen value  30: 5.754529718851448816e-01
+eigen value  31: 5.761239093269554523e-01
+eigen value  32: 6.230573420625710179e-01
+eigen value  33: 6.238420210641836272e-01
+eigen value  34: 6.251788038709422679e-01
+eigen value  35: 6.255257817722773561e-01
+eigen value  36: 6.257120613857817260e-01
+eigen value  37: 6.448298238432006446e-01
+eigen value  38: 6.456142319833335641e-01
+eigen value  39: 6.690666853627619259e-01
+eigen value  40: 8.726052138540668635e-01
+eigen value  41: 8.811158268343632916e-01
+eigen value  42: 8.898506489887295645e-01
+eigen value  43: 8.986535153823035360e-01
+
+Fermi energy constraint residual (bisection): 0.000000000000000000e+00
+Fermi energy constraint residual (Newton-Raphson): 0.000000000000000000e+00
+Fermi energy                                     : 2.965444192095090248e-01
+Maximum residual norm among all states with occupation number greater than 1e-3: 5.383521523906005708e-05
+Fermi Energy computed: 2.965444192095090248e-01
+Time for compute rho on Device: 2.264677910000045813e-01
+compute rho, wall time: 0.251906s.
+
+number of electrons: 4.799999996743243003e+01
+***********************Self-Consistent-Field Iteration: 10 complete**********************
+Wall time for the above scf iteration: 7.334480301000000146e+00 seconds
+Number of Chebyshev filtered subspace iterations: 1
+
+************************Begin Self-Consistent-Field Iteration: 11 ***********************
+Adaptive Anderson mixing parameter for Rho: 4.365144595305777697e-01
+ANDERSON mixing, L2 norm of electron-density difference: 1.006458365904735959e-04
+ANDERSON mixing, L2 norm of Kinetic energy density difference: 3.949420333069991003e-04
+ANDERSON mixing, L2 norm of total density difference: 2.881915978092205620e-04
+density mixing, wall time: 0.698252s.
+
+Poisson solve for total electrostatic potential (rhoIn+b): Time for compute rhs: 8.750116000015850659e-03
+
+initial abs. residual: 3.491386242526944707e-06 , current abs. residual: 9.433667818232460680e-11 , nsteps: 498 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 2.563887645999983533e+00
+phiTot solve, wall time: 2.57924s.
+VEff Computation, wall time: 1.19383s.
+Beginning Chebyshev filter pass 1 for spin 1
+Hamiltonian Matrix Computation, wall time: 1.36506s.
+kPoint: 0
+upper bound of unwanted spectrum:  4.4280000000e+03
+lower bound of unwanted spectrum:  8.9865351538e-01
+Chebyshev polynomial degree: 69
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.698e-02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+L-2 Norm of residue   :
+eigen vector 0: 6.977970091918619269e-07
+eigen vector 1: 7.489312349306461633e-07
+eigen vector 2: 7.376019304736833238e-07
+eigen vector 3: 7.767639800323789065e-07
+eigen vector 4: 5.183213418936482333e-07
+eigen vector 5: 5.194200593935211087e-07
+eigen vector 6: 5.345274203652277632e-07
+eigen vector 7: 5.415937140554378767e-07
+eigen vector 8: 2.967491999045085715e-06
+eigen vector 9: 3.009080084398860916e-06
+eigen vector 10: 3.079385475677140629e-06
+eigen vector 11: 3.654470096670430665e-06
+eigen vector 12: 2.001989550082601186e-05
+eigen vector 13: 2.086934827083663160e-05
+eigen vector 14: 2.216420428533219753e-05
+eigen vector 15: 2.405444290147300111e-05
+eigen vector 16: 1.028936092321345646e-05
+eigen vector 17: 9.801162335345908481e-06
+eigen vector 18: 9.553394196013374225e-06
+eigen vector 19: 1.023327279264706489e-05
+eigen vector 20: 9.739617054022867479e-06
+eigen vector 21: 1.112689133492136458e-05
+eigen vector 22: 1.197835560139142297e-05
+eigen vector 23: 1.268736454502025117e-05
+eigen vector 24: 2.489249831881474640e-04
+eigen vector 25: 2.681978935974554381e-04
+eigen vector 26: 2.570380602934302567e-04
+eigen vector 27: 3.211974888334067583e-04
+eigen vector 28: 5.454166716597822189e-04
+eigen vector 29: 6.867096462111358995e-04
+eigen vector 30: 6.215750700219546763e-04
+eigen vector 31: 6.158609931639880911e-04
+eigen vector 32: 1.039445894883639148e-03
+eigen vector 33: 1.013855885990433284e-03
+eigen vector 34: 1.003950410636878432e-03
+eigen vector 35: 1.073185889229376268e-03
+eigen vector 36: 1.117058417158851066e-03
+eigen vector 37: 1.492186637209112461e-03
+eigen vector 38: 1.514994364297976310e-03
+eigen vector 39: 2.207800160307004430e-03
+eigen vector 40: 7.489450147834728067e-02
+eigen vector 41: 8.663154644747507460e-02
+eigen vector 42: 9.819143920329277686e-02
+eigen vector 43: 1.133221730424012058e-01
+
+eigen value   0: -1.509771047075925354e+00
+eigen value   1: -1.509733343808056460e+00
+eigen value   2: -1.509732932338705425e+00
+eigen value   3: -1.509580073886053642e+00
+eigen value   4: -1.472813577269450835e+00
+eigen value   5: -1.472267048175432969e+00
+eigen value   6: -1.472263909737861143e+00
+eigen value   7: -1.472002642307051801e+00
+eigen value   8: -5.041890519669763870e-01
+eigen value   9: -4.947623464706884522e-01
+eigen value  10: -4.947146104132499889e-01
+eigen value  11: -4.927261017030362122e-01
+eigen value  12: -4.720876968759170692e-03
+eigen value  13: -4.207561190454772899e-03
+eigen value  14: -2.540435153511872660e-03
+eigen value  15: -2.518832557531617156e-03
+eigen value  16: 8.527452398144139134e-02
+eigen value  17: 8.577741604606851922e-02
+eigen value  18: 9.017626358473466996e-02
+eigen value  19: 9.587210191216700983e-02
+eigen value  20: 9.667802484024333454e-02
+eigen value  21: 9.865601199094690965e-02
+eigen value  22: 9.920698646639129759e-02
+eigen value  23: 1.043559054031420463e-01
+eigen value  24: 4.674307509733622856e-01
+eigen value  25: 4.816185186375385729e-01
+eigen value  26: 4.817598732608235901e-01
+eigen value  27: 5.170397885052899767e-01
+eigen value  28: 5.665355999272129184e-01
+eigen value  29: 5.737785657461469402e-01
+eigen value  30: 5.754492108072095657e-01
+eigen value  31: 5.761189691414728697e-01
+eigen value  32: 6.230553242777063794e-01
+eigen value  33: 6.238393798011895308e-01
+eigen value  34: 6.251762543324007604e-01
+eigen value  35: 6.255223788395843920e-01
+eigen value  36: 6.257089435379133979e-01
+eigen value  37: 6.448262726357556485e-01
+eigen value  38: 6.456098727740366972e-01
+eigen value  39: 6.690550971909674516e-01
+eigen value  40: 8.717886980880621417e-01
+eigen value  41: 8.800566945761610915e-01
+eigen value  42: 8.892174580808305251e-01
+eigen value  43: 8.981086119372752030e-01
+
+Fermi energy constraint residual (bisection): 0.000000000000000000e+00
+Fermi energy constraint residual (Newton-Raphson): 0.000000000000000000e+00
+Fermi energy                                     : 2.961386971839750637e-01
+Maximum residual norm among all states with occupation number greater than 1e-3: 2.405444290147300111e-05
+Fermi Energy computed: 2.961386971839750637e-01
+Time for compute rho on Device: 2.265635509999981423e-01
+compute rho, wall time: 0.247586s.
+
+number of electrons: 4.799999996742980102e+01
+***********************Self-Consistent-Field Iteration: 11 complete**********************
+Wall time for the above scf iteration: 7.412824418999999665e+00 seconds
+Number of Chebyshev filtered subspace iterations: 1
+
+************************Begin Self-Consistent-Field Iteration: 12 ***********************
+Adaptive Anderson mixing parameter for Rho: 4.758789569678087417e-01
+ANDERSON mixing, L2 norm of electron-density difference: 2.116190866750872882e-05
+ANDERSON mixing, L2 norm of Kinetic energy density difference: 1.182915709914720501e-04
+ANDERSON mixing, L2 norm of total density difference: 8.497270781281026112e-05
+density mixing, wall time: 0.696839s.
+
+Poisson solve for total electrostatic potential (rhoIn+b): Time for compute rhs: 8.968637999998918531e-03
+
+initial abs. residual: 8.041185452133002531e-07 , current abs. residual: 9.710295534135568573e-11 , nsteps: 415 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 2.137114878999994971e+00
+phiTot solve, wall time: 2.15268s.
+VEff Computation, wall time: 1.17774s.
+Beginning Chebyshev filter pass 1 for spin 1
+Hamiltonian Matrix Computation, wall time: 1.35269s.
+kPoint: 0
+upper bound of unwanted spectrum:  4.4280000000e+03
+lower bound of unwanted spectrum:  8.9810861194e-01
+Chebyshev polynomial degree: 69
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.657e-02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+L-2 Norm of residue   :
+eigen vector 0: 3.364469439426152685e-07
+eigen vector 1: 3.680334963752760647e-07
+eigen vector 2: 3.629068986180295785e-07
+eigen vector 3: 3.823364111687851040e-07
+eigen vector 4: 2.463630930062568078e-07
+eigen vector 5: 2.486997030752135394e-07
+eigen vector 6: 2.567102111709261648e-07
+eigen vector 7: 2.600377423117271359e-07
+eigen vector 8: 1.603907628187760674e-06
+eigen vector 9: 1.556027099652084029e-06
+eigen vector 10: 1.623768295932330326e-06
+eigen vector 11: 1.734462742134133413e-06
+eigen vector 12: 9.954652989190168421e-06
+eigen vector 13: 1.013437649504976645e-05
+eigen vector 14: 1.118327515358504069e-05
+eigen vector 15: 1.224616329117600549e-05
+eigen vector 16: 4.862097519187172683e-06
+eigen vector 17: 4.556902109354251488e-06
+eigen vector 18: 4.611973764673169449e-06
+eigen vector 19: 4.797133693667711333e-06
+eigen vector 20: 4.427384907652544597e-06
+eigen vector 21: 5.116101532907062250e-06
+eigen vector 22: 5.655854131037988662e-06
+eigen vector 23: 5.750692776904712401e-06
+eigen vector 24: 1.250139934292345087e-04
+eigen vector 25: 1.394946592650125254e-04
+eigen vector 26: 1.326355122599461381e-04
+eigen vector 27: 1.689322986382020596e-04
+eigen vector 28: 2.982725233157626108e-04
+eigen vector 29: 3.798128806132223590e-04
+eigen vector 30: 3.428934753845806977e-04
+eigen vector 31: 3.398022130668241093e-04
+eigen vector 32: 6.244120289384943664e-04
+eigen vector 33: 6.035351075872480171e-04
+eigen vector 34: 5.992359217158252371e-04
+eigen vector 35: 6.403505271677043800e-04
+eigen vector 36: 6.718479996291573837e-04
+eigen vector 37: 9.173850540027464473e-04
+eigen vector 38: 9.346026546637272890e-04
+eigen vector 39: 1.409444682871709197e-03
+eigen vector 40: 6.953959141477547568e-02
+eigen vector 41: 8.151757649515185833e-02
+eigen vector 42: 9.365406203056310386e-02
+eigen vector 43: 1.097655393114722044e-01
+
+eigen value   0: -1.509771771526305706e+00
+eigen value   1: -1.509733997817735096e+00
+eigen value   2: -1.509733730226157977e+00
+eigen value   3: -1.509580794183432051e+00
+eigen value   4: -1.472813816891276772e+00
+eigen value   5: -1.472267296029650341e+00
+eigen value   6: -1.472264180751782003e+00
+eigen value   7: -1.472002915638619180e+00
+eigen value   8: -5.041877331029537279e-01
+eigen value   9: -4.947594751430839932e-01
+eigen value  10: -4.947116240783824836e-01
+eigen value  11: -4.927188226386507441e-01
+eigen value  12: -4.719503961796718550e-03
+eigen value  13: -4.204361355956098140e-03
+eigen value  14: -2.537598332935224812e-03
+eigen value  15: -2.515996569265004871e-03
+eigen value  16: 8.527738088602203337e-02
+eigen value  17: 8.578048296835819042e-02
+eigen value  18: 9.017751941175569663e-02
+eigen value  19: 9.587445573183517311e-02
+eigen value  20: 9.668056621080212132e-02
+eigen value  21: 9.866016868956048458e-02
+eigen value  22: 9.921147168979028985e-02
+eigen value  23: 1.043609300821418395e-01
+eigen value  24: 4.674357899855154930e-01
+eigen value  25: 4.816242896981756672e-01
+eigen value  26: 4.817653324876554621e-01
+eigen value  27: 5.170443831647120181e-01
+eigen value  28: 5.665344610217051269e-01
+eigen value  29: 5.737804010674169009e-01
+eigen value  30: 5.754486131724171338e-01
+eigen value  31: 5.761185950026052049e-01
+eigen value  32: 6.230534463106456311e-01
+eigen value  33: 6.238380338531279712e-01
+eigen value  34: 6.251759285708285985e-01
+eigen value  35: 6.255205573455436818e-01
+eigen value  36: 6.257069399229331363e-01
+eigen value  37: 6.448251673163521991e-01
+eigen value  38: 6.456086725469494247e-01
+eigen value  39: 6.690527834747931335e-01
+eigen value  40: 8.710611763855578005e-01
+eigen value  41: 8.790554159563653824e-01
+eigen value  42: 8.886684798172431732e-01
+eigen value  43: 8.976292629637370180e-01
+
+Fermi energy constraint residual (bisection): 0.000000000000000000e+00
+Fermi energy constraint residual (Newton-Raphson): 0.000000000000000000e+00
+Fermi energy                                     : 2.957790043412263370e-01
+Maximum residual norm among all states with occupation number greater than 1e-3: 1.224616329117600549e-05
+Fermi Energy computed: 2.957790043412263370e-01
+Time for compute rho on Device: 2.172451309999985369e-01
+compute rho, wall time: 0.247367s.
+
+number of electrons: 4.799999996743193265e+01
+***********************Self-Consistent-Field Iteration: 12 complete**********************
+Wall time for the above scf iteration: 6.899369154999999587e+00 seconds
+Number of Chebyshev filtered subspace iterations: 1
+
+************************Begin Self-Consistent-Field Iteration: 13 ***********************
+Adaptive Anderson mixing parameter for Rho: 5.063438500691461730e-01
+ANDERSON mixing, L2 norm of electron-density difference: 1.143456407989675929e-05
+ANDERSON mixing, L2 norm of Kinetic energy density difference: 4.996009091726919937e-05
+ANDERSON mixing, L2 norm of total density difference: 3.624058457143779064e-05
+density mixing, wall time: 0.692189s.
+
+Poisson solve for total electrostatic potential (rhoIn+b): Time for compute rhs: 8.679682000007460374e-03
+
+initial abs. residual: 2.875060754442769479e-07 , current abs. residual: 9.547654488889720237e-11 , nsteps: 378 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 1.951723407999992332e+00
+phiTot solve, wall time: 1.96713s.
+VEff Computation, wall time: 1.17688s.
+Beginning Chebyshev filter pass 1 for spin 1
+Hamiltonian Matrix Computation, wall time: 1.29273s.
+kPoint: 0
+upper bound of unwanted spectrum:  4.4280000000e+03
+lower bound of unwanted spectrum:  8.9762926296e-01
+Chebyshev polynomial degree: 69
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.678e-02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+L-2 Norm of residue   :
+eigen vector 0: 1.436498842463381405e-07
+eigen vector 1: 1.583002033676586774e-07
+eigen vector 2: 1.555522660352725969e-07
+eigen vector 3: 1.639782155246484489e-07
+eigen vector 4: 1.061953336676349913e-07
+eigen vector 5: 1.070471837762722725e-07
+eigen vector 6: 1.105278458966112836e-07
+eigen vector 7: 1.122441146961585510e-07
+eigen vector 8: 7.443100231322310048e-07
+eigen vector 9: 7.178229783476021594e-07
+eigen vector 10: 7.546206937228825235e-07
+eigen vector 11: 7.869147968639422961e-07
+eigen vector 12: 4.698319396320333493e-06
+eigen vector 13: 4.715448073669459259e-06
+eigen vector 14: 5.339197757919454974e-06
+eigen vector 15: 5.841481014196199776e-06
+eigen vector 16: 2.308002247731209204e-06
+eigen vector 17: 2.156252660964504786e-06
+eigen vector 18: 2.215065811842909108e-06
+eigen vector 19: 2.270122973249923304e-06
+eigen vector 20: 2.082429627541256770e-06
+eigen vector 21: 2.441504754117767151e-06
+eigen vector 22: 2.681905318461233707e-06
+eigen vector 23: 2.647642554407766594e-06
+eigen vector 24: 6.340696579572767594e-05
+eigen vector 25: 7.297343502457026153e-05
+eigen vector 26: 6.896991763837282319e-05
+eigen vector 27: 8.907915259058727948e-05
+eigen vector 28: 1.634441571660024913e-04
+eigen vector 29: 2.106400886600406019e-04
+eigen vector 30: 1.894311159307123730e-04
+eigen vector 31: 1.877683780874895073e-04
+eigen vector 32: 3.757603836448719951e-04
+eigen vector 33: 3.597063676350337994e-04
+eigen vector 34: 3.584202862848368475e-04
+eigen vector 35: 3.826169492540052179e-04
+eigen vector 36: 4.047612674126459102e-04
+eigen vector 37: 5.646671401977811523e-04
+eigen vector 38: 5.774843000305167773e-04
+eigen vector 39: 9.013947682453368358e-04
+eigen vector 40: 6.468170712312941439e-02
+eigen vector 41: 7.681304379295218754e-02
+eigen vector 42: 8.954423882171545779e-02
+eigen vector 43: 1.066037472440542477e-01
+
+eigen value   0: -1.509771123027173978e+00
+eigen value   1: -1.509733342953508028e+00
+eigen value   2: -1.509733091678352235e+00
+eigen value   3: -1.509580147487918911e+00
+eigen value   4: -1.472813603084068612e+00
+eigen value   5: -1.472267075024027649e+00
+eigen value   6: -1.472263964576467465e+00
+eigen value   7: -1.472002694452121396e+00
+eigen value   8: -5.041872806547426089e-01
+eigen value   9: -4.947596008694404857e-01
+eigen value  10: -4.947123915957489793e-01
+eigen value  11: -4.927206259856226622e-01
+eigen value  12: -4.719300476553653367e-03
+eigen value  13: -4.204779975402033951e-03
+eigen value  14: -2.537575664829757899e-03
+eigen value  15: -2.516105654431132800e-03
+eigen value  16: 8.527706467478698982e-02
+eigen value  17: 8.578018254209975046e-02
+eigen value  18: 9.017758953502111319e-02
+eigen value  19: 9.587404986302271170e-02
+eigen value  20: 9.668012314014175212e-02
+eigen value  21: 9.865937449172225426e-02
+eigen value  22: 9.921031795297516331e-02
+eigen value  23: 1.043596705586286588e-01
+eigen value  24: 4.674366288798633140e-01
+eigen value  25: 4.816258493347714831e-01
+eigen value  26: 4.817667844487140694e-01
+eigen value  27: 5.170461972589424082e-01
+eigen value  28: 5.665341531066240277e-01
+eigen value  29: 5.737802431327163610e-01
+eigen value  30: 5.754481014556104279e-01
+eigen value  31: 5.761182898024439503e-01
+eigen value  32: 6.230528640599297674e-01
+eigen value  33: 6.238375516203060744e-01
+eigen value  34: 6.251754106132810795e-01
+eigen value  35: 6.255198867574319754e-01
+eigen value  36: 6.257062818707139762e-01
+eigen value  37: 6.448246014000085236e-01
+eigen value  38: 6.456081168142703275e-01
+eigen value  39: 6.690511677235597698e-01
+eigen value  40: 8.704104453407640607e-01
+eigen value  41: 8.781045952182925385e-01
+eigen value  42: 8.881847515533287662e-01
+eigen value  43: 8.972002828228932136e-01
+
+Fermi energy constraint residual (bisection): 0.000000000000000000e+00
+Fermi energy constraint residual (Newton-Raphson): 0.000000000000000000e+00
+Fermi energy                                     : 2.954574313603763880e-01
+Maximum residual norm among all states with occupation number greater than 1e-3: 5.841481014196199776e-06
+Fermi Energy computed: 2.954574313603763880e-01
+Time for compute rho on Device: 2.257854640000118707e-01
+compute rho, wall time: 0.250602s.
+
+number of electrons: 4.799999996743169106e+01
+***********************Self-Consistent-Field Iteration: 13 complete**********************
+Wall time for the above scf iteration: 6.659814330999999754e+00 seconds
+Number of Chebyshev filtered subspace iterations: 1
+
+************************Begin Self-Consistent-Field Iteration: 14 ***********************
+Adaptive Anderson mixing parameter for Rho: 4.685958121238636420e-01
+ANDERSON mixing, L2 norm of electron-density difference: 3.387318998658912692e-06
+ANDERSON mixing, L2 norm of Kinetic energy density difference: 1.678813821112259283e-05
+ANDERSON mixing, L2 norm of total density difference: 1.211023357731860704e-05
+density mixing, wall time: 0.700317s.
+
+Poisson solve for total electrostatic potential (rhoIn+b): Time for compute rhs: 8.717539999992141020e-03
+
+initial abs. residual: 5.217085988326170032e-08 , current abs. residual: 9.607290284044607477e-11 , nsteps: 347 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 1.787375232000016467e+00
+phiTot solve, wall time: 1.80273s.
+VEff Computation, wall time: 1.1764s.
+Beginning Chebyshev filter pass 1 for spin 1
+Hamiltonian Matrix Computation, wall time: 1.3859s.
+kPoint: 0
+upper bound of unwanted spectrum:  4.4280000000e+03
+lower bound of unwanted spectrum:  8.9720028282e-01
+Chebyshev polynomial degree: 69
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.694e-02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+L-2 Norm of residue   :
+eigen vector 0: 3.584195709762771432e-08
+eigen vector 1: 3.983273609764019961e-08
+eigen vector 2: 3.905316558703907793e-08
+eigen vector 3: 4.105376271329685590e-08
+eigen vector 4: 2.737132980858916551e-08
+eigen vector 5: 2.751851105640424432e-08
+eigen vector 6: 2.840928408876226769e-08
+eigen vector 7: 2.887669136575532350e-08
+eigen vector 8: 2.304096748918389174e-07
+eigen vector 9: 2.216199236421852094e-07
+eigen vector 10: 2.313076409509175282e-07
+eigen vector 11: 2.355452081552649469e-07
+eigen vector 12: 1.670606920650657305e-06
+eigen vector 13: 1.651685487626620339e-06
+eigen vector 14: 1.903317729787550793e-06
+eigen vector 15: 2.080472465071373315e-06
+eigen vector 16: 8.381012267081188765e-07
+eigen vector 17: 7.820404131277493465e-07
+eigen vector 18: 8.145848788676704738e-07
+eigen vector 19: 8.267305132777432681e-07
+eigen vector 20: 7.550643961637046792e-07
+eigen vector 21: 8.970959947038068025e-07
+eigen vector 22: 9.880424355587446390e-07
+eigen vector 23: 9.585176939753054251e-07
+eigen vector 24: 3.030366361091650065e-05
+eigen vector 25: 3.568814001390289129e-05
+eigen vector 26: 3.368190924684824850e-05
+eigen vector 27: 4.515711906390007779e-05
+eigen vector 28: 8.891659824176968100e-05
+eigen vector 29: 1.157787401613251626e-04
+eigen vector 30: 1.040385452925570890e-04
+eigen vector 31: 1.031842701023926616e-04
+eigen vector 32: 2.258004315600810872e-04
+eigen vector 33: 2.140426155088089412e-04
+eigen vector 34: 2.137656154115525394e-04
+eigen vector 35: 2.282763976751699423e-04
+eigen vector 36: 2.437610606714567631e-04
+eigen vector 37: 3.473420133813909889e-04
+eigen vector 38: 3.568574336210915366e-04
+eigen vector 39: 5.770101911424922216e-04
+eigen vector 40: 6.024873560363817188e-02
+eigen vector 41: 7.245433229421829879e-02
+eigen vector 42: 8.579380034042491388e-02
+eigen vector 43: 1.037691308906078524e-01
+
+eigen value   0: -1.509771016801855659e+00
+eigen value   1: -1.509733230885528021e+00
+eigen value   2: -1.509732992515827377e+00
+eigen value   3: -1.509580041986741339e+00
+eigen value   4: -1.472813472182205485e+00
+eigen value   5: -1.472266943532553718e+00
+eigen value   6: -1.472263832716057097e+00
+eigen value   7: -1.472002562413328386e+00
+eigen value   8: -5.041873698626953004e-01
+eigen value   9: -4.947599287058913609e-01
+eigen value  10: -4.947124051035557413e-01
+eigen value  11: -4.927208818197458817e-01
+eigen value  12: -4.719297884365577199e-03
+eigen value  13: -4.204854113478265903e-03
+eigen value  14: -2.537669930729041790e-03
+eigen value  15: -2.516105747099266817e-03
+eigen value  16: 8.527694110812245043e-02
+eigen value  17: 8.578001833943678378e-02
+eigen value  18: 9.017750491171334926e-02
+eigen value  19: 9.587388838489145637e-02
+eigen value  20: 9.667995450825783710e-02
+eigen value  21: 9.865909226733406145e-02
+eigen value  22: 9.921018928645203294e-02
+eigen value  23: 1.043594606929450219e-01
+eigen value  24: 4.674367940400006582e-01
+eigen value  25: 4.816262007186533634e-01
+eigen value  26: 4.817670030914154022e-01
+eigen value  27: 5.170465708008115113e-01
+eigen value  28: 5.665340321120645450e-01
+eigen value  29: 5.737801953118685239e-01
+eigen value  30: 5.754480505001280388e-01
+eigen value  31: 5.761181540824394931e-01
+eigen value  32: 6.230526705232295459e-01
+eigen value  33: 6.238373972487293306e-01
+eigen value  34: 6.251752732706418181e-01
+eigen value  35: 6.255197347480618841e-01
+eigen value  36: 6.257060851708635685e-01
+eigen value  37: 6.448244509539771130e-01
+eigen value  38: 6.456078870617180110e-01
+eigen value  39: 6.690506174184095434e-01
+eigen value  40: 8.698315933862211802e-01
+eigen value  41: 8.772031919879574868e-01
+eigen value  42: 8.877566514629806615e-01
+eigen value  43: 8.968140225167889890e-01
+
+Fermi energy constraint residual (bisection): 0.000000000000000000e+00
+Fermi energy constraint residual (Newton-Raphson): 0.000000000000000000e+00
+Fermi energy                                     : 2.951677626871278548e-01
+Maximum residual norm among all states with occupation number greater than 1e-3: 2.080472465071373315e-06
+Fermi Energy computed: 2.951677626871278548e-01
+Time for compute rho on Device: 2.174874559999864232e-01
+compute rho, wall time: 0.249705s.
+
+number of electrons: 4.799999996743251529e+01
+***********************Self-Consistent-Field Iteration: 14 complete**********************
+Wall time for the above scf iteration: 6.580211034999999598e+00 seconds
+Number of Chebyshev filtered subspace iterations: 1
+
+************************Begin Self-Consistent-Field Iteration: 15 ***********************
+Adaptive Anderson mixing parameter for Rho: 4.636753780123321067e-01
+ANDERSON mixing, L2 norm of electron-density difference: 2.446319375873571615e-06
+ANDERSON mixing, L2 norm of Kinetic energy density difference: 1.378397445808030631e-05
+ANDERSON mixing, L2 norm of total density difference: 9.899051225995972051e-06
+density mixing, wall time: 0.683892s.
+
+Poisson solve for total electrostatic potential (rhoIn+b): Time for compute rhs: 8.682322999987945877e-03
+
+initial abs. residual: 1.018689724195911524e-07 , current abs. residual: 9.671115674235656538e-11 , nsteps: 332 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 1.716817560999999159e+00
+phiTot solve, wall time: 1.73211s.
+VEff Computation, wall time: 1.17242s.
+Beginning Chebyshev filter pass 1 for spin 1
+Hamiltonian Matrix Computation, wall time: 1.34517s.
+kPoint: 0
+upper bound of unwanted spectrum:  4.4280000000e+03
+lower bound of unwanted spectrum:  8.9681402252e-01
+Chebyshev polynomial degree: 69
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.700e-02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+L-2 Norm of residue   :
+eigen vector 0: 2.470351768398131740e-08
+eigen vector 1: 2.753746452508047800e-08
+eigen vector 2: 2.700589534013580765e-08
+eigen vector 3: 2.841619957070282301e-08
+eigen vector 4: 1.916781359964881563e-08
+eigen vector 5: 1.925614671353880187e-08
+eigen vector 6: 1.985979449923786837e-08
+eigen vector 7: 2.009003382489771698e-08
+eigen vector 8: 1.386530030771974464e-07
+eigen vector 9: 1.331011646779445323e-07
+eigen vector 10: 1.400371986770538451e-07
+eigen vector 11: 1.472210268637409702e-07
+eigen vector 12: 8.607383864758889295e-07
+eigen vector 13: 8.564199610647383635e-07
+eigen vector 14: 1.006135459397680884e-06
+eigen vector 15: 1.099599353230291432e-06
+eigen vector 16: 4.589462238348316765e-07
+eigen vector 17: 4.260087399783186265e-07
+eigen vector 18: 4.322295099289335875e-07
+eigen vector 19: 4.325845922187545778e-07
+eigen vector 20: 4.150008545901527075e-07
+eigen vector 21: 4.901539175073491240e-07
+eigen vector 22: 5.413801967542695690e-07
+eigen vector 23: 5.111280307003367924e-07
+eigen vector 24: 1.514957702684775469e-05
+eigen vector 25: 1.835465007787759714e-05
+eigen vector 26: 1.726227254491089692e-05
+eigen vector 27: 2.359101991489037984e-05
+eigen vector 28: 4.880306556883013715e-05
+eigen vector 29: 6.417033813418860798e-05
+eigen vector 30: 5.755067099464168152e-05
+eigen vector 31: 5.711811919601020348e-05
+eigen vector 32: 1.362260403349800186e-04
+eigen vector 33: 1.277731922340565518e-04
+eigen vector 34: 1.280774469221366825e-04
+eigen vector 35: 1.366433483083063095e-04
+eigen vector 36: 1.472896810772371618e-04
+eigen vector 37: 2.142438998144044666e-04
+eigen vector 38: 2.211649445075339370e-04
+eigen vector 39: 3.700901167036372620e-04
+eigen vector 40: 5.618341496856289058e-02
+eigen vector 41: 6.839168193319913880e-02
+eigen vector 42: 8.234831558163668852e-02
+eigen vector 43: 1.012072051968676001e-01
+
+eigen value   0: -1.509770886512824761e+00
+eigen value   1: -1.509733097818347192e+00
+eigen value   2: -1.509732865568918836e+00
+eigen value   3: -1.509579911999608726e+00
+eigen value   4: -1.472813326199759132e+00
+eigen value   5: -1.472266796771416253e+00
+eigen value   6: -1.472263685996865634e+00
+eigen value   7: -1.472002415453927293e+00
+eigen value   8: -5.041875855370524517e-01
+eigen value   9: -4.947600968920272124e-01
+eigen value  10: -4.947125533941992281e-01
+eigen value  11: -4.927212205537821466e-01
+eigen value  12: -4.719332005449227568e-03
+eigen value  13: -4.204944418892054246e-03
+eigen value  14: -2.537783725811447889e-03
+eigen value  15: -2.516200377855377750e-03
+eigen value  16: 8.527671203678056921e-02
+eigen value  17: 8.577977697629900200e-02
+eigen value  18: 9.017734709917903102e-02
+eigen value  19: 9.587375134333461779e-02
+eigen value  20: 9.667981087770152748e-02
+eigen value  21: 9.865886319344679967e-02
+eigen value  22: 9.920995751376605887e-02
+eigen value  23: 1.043592072155431205e-01
+eigen value  24: 4.674368771153431523e-01
+eigen value  25: 4.816263839255165990e-01
+eigen value  26: 4.817671248289863706e-01
+eigen value  27: 5.170468107303713978e-01
+eigen value  28: 5.665339182460209511e-01
+eigen value  29: 5.737801449905755025e-01
+eigen value  30: 5.754479996177191969e-01
+eigen value  31: 5.761180899729434479e-01
+eigen value  32: 6.230525600085828897e-01
+eigen value  33: 6.238373267942177725e-01
+eigen value  34: 6.251751948937224190e-01
+eigen value  35: 6.255196626241865676e-01
+eigen value  36: 6.257059806161058280e-01
+eigen value  37: 6.448243880655354365e-01
+eigen value  38: 6.456077945621725434e-01
+eigen value  39: 6.690503515655619182e-01
+eigen value  40: 8.693185982839042314e-01
+eigen value  41: 8.763499023809528943e-01
+eigen value  42: 8.873754856318786244e-01
+eigen value  43: 8.964638954553754147e-01
+
+Fermi energy constraint residual (bisection): 0.000000000000000000e+00
+Fermi energy constraint residual (Newton-Raphson): 0.000000000000000000e+00
+Fermi energy                                     : 2.949051999633253707e-01
+Maximum residual norm among all states with occupation number greater than 1e-3: 1.099599353230291432e-06
+Fermi Energy computed: 2.949051999633253707e-01
+Time for compute rho on Device: 2.189479289999951561e-01
+compute rho, wall time: 0.241755s.
+
+number of electrons: 4.799999996743213160e+01
+***********************Self-Consistent-Field Iteration: 15 complete**********************
+Wall time for the above scf iteration: 6.456330131999999722e+00 seconds
+Number of Chebyshev filtered subspace iterations: 1
+
+************************Begin Self-Consistent-Field Iteration: 16 ***********************
+Adaptive Anderson mixing parameter for Rho: 4.863442845226580435e-01
+ANDERSON mixing, L2 norm of electron-density difference: 3.765173459243569869e-07
+ANDERSON mixing, L2 norm of Kinetic energy density difference: 1.792866758662058877e-06
+ANDERSON mixing, L2 norm of total density difference: 1.295402741640089255e-06
+density mixing, wall time: 0.684608s.
+
+Poisson solve for total electrostatic potential (rhoIn+b): Time for compute rhs: 8.736155999997663457e-03
+
+initial abs. residual: 1.616581556594666436e-07 , current abs. residual: 9.886568144950276437e-11 , nsteps: 280 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 1.440905888000003188e+00
+phiTot solve, wall time: 1.45623s.
+VEff Computation, wall time: 1.17682s.
+Beginning Chebyshev filter pass 1 for spin 1
+Hamiltonian Matrix Computation, wall time: 1.33866s.
+kPoint: 0
+upper bound of unwanted spectrum:  4.4280000000e+03
+lower bound of unwanted spectrum:  8.9646389546e-01
+Chebyshev polynomial degree: 69
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.706e-02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+L-2 Norm of residue   :
+eigen vector 0: 5.182332750779103096e-09
+eigen vector 1: 5.926209438714513701e-09
+eigen vector 2: 5.762307530770819510e-09
+eigen vector 3: 5.864446402110123308e-09
+eigen vector 4: 4.478070618375563994e-09
+eigen vector 5: 4.361515266677456469e-09
+eigen vector 6: 4.520669679655516999e-09
+eigen vector 7: 4.493639119428159303e-09
+eigen vector 8: 4.255890662991239030e-08
+eigen vector 9: 4.142945554655349778e-08
+eigen vector 10: 4.355358859458122450e-08
+eigen vector 11: 4.485675390483474021e-08
+eigen vector 12: 2.949894289182692249e-07
+eigen vector 13: 2.826983068519413506e-07
+eigen vector 14: 3.455974992807854443e-07
+eigen vector 15: 3.768291544882274301e-07
+eigen vector 16: 1.680890346418254860e-07
+eigen vector 17: 1.569205399058441931e-07
+eigen vector 18: 1.588933697584691218e-07
+eigen vector 19: 1.586020497897999092e-07
+eigen vector 20: 1.523350311843102141e-07
+eigen vector 21: 1.861077553554817807e-07
+eigen vector 22: 2.065836524847379773e-07
+eigen vector 23: 1.889786707565157590e-07
+eigen vector 24: 7.166128916415452037e-06
+eigen vector 25: 8.907212417198237550e-06
+eigen vector 26: 8.373124719799626971e-06
+eigen vector 27: 1.194030540587848653e-05
+eigen vector 28: 2.663687381015167772e-05
+eigen vector 29: 3.536222475505373844e-05
+eigen vector 30: 3.170768758200782970e-05
+eigen vector 31: 3.150031812222598337e-05
+eigen vector 32: 8.215413847095583860e-05
+eigen vector 33: 7.622148020700458685e-05
+eigen vector 34: 7.663822254305724521e-05
+eigen vector 35: 8.175091372946593203e-05
+eigen vector 36: 8.901657343770518719e-05
+eigen vector 37: 1.321646526835219110e-04
+eigen vector 38: 1.371574485441158053e-04
+eigen vector 39: 2.375883122517631315e-04
+eigen vector 40: 5.244144683961286107e-02
+eigen vector 41: 6.458757389607021338e-02
+eigen vector 42: 7.916530952513441133e-02
+eigen vector 43: 9.887595348804069373e-02
+
+eigen value   0: -1.509770919787597254e+00
+eigen value   1: -1.509733131182263044e+00
+eigen value   2: -1.509732898689308600e+00
+eigen value   3: -1.509579945213704866e+00
+eigen value   4: -1.472813339516292341e+00
+eigen value   5: -1.472266810518254365e+00
+eigen value   6: -1.472263699841434015e+00
+eigen value   7: -1.472002429538262325e+00
+eigen value   8: -5.041874987187814350e-01
+eigen value   9: -4.947600195038807103e-01
+eigen value  10: -4.947125223983393494e-01
+eigen value  11: -4.927210812863955236e-01
+eigen value  12: -4.719295188860580040e-03
+eigen value  13: -4.204885980067365157e-03
+eigen value  14: -2.537711276538594327e-03
+eigen value  15: -2.516141521678001529e-03
+eigen value  16: 8.527679924479263096e-02
+eigen value  17: 8.577987258649678870e-02
+eigen value  18: 9.017740879231768425e-02
+eigen value  19: 9.587379786774589963e-02
+eigen value  20: 9.667986152312117720e-02
+eigen value  21: 9.865895939420712968e-02
+eigen value  22: 9.921003144407272711e-02
+eigen value  23: 1.043593044390613706e-01
+eigen value  24: 4.674369321071457639e-01
+eigen value  25: 4.816264567070441815e-01
+eigen value  26: 4.817672054803410209e-01
+eigen value  27: 5.170468638029331876e-01
+eigen value  28: 5.665339247510612353e-01
+eigen value  29: 5.737801781771357801e-01
+eigen value  30: 5.754479950663733412e-01
+eigen value  31: 5.761181002759844239e-01
+eigen value  32: 6.230525388746535054e-01
+eigen value  33: 6.238373156457834856e-01
+eigen value  34: 6.251751975084784974e-01
+eigen value  35: 6.255196423919816562e-01
+eigen value  36: 6.257059593337668257e-01
+eigen value  37: 6.448243696912997480e-01
+eigen value  38: 6.456077788613570068e-01
+eigen value  39: 6.690502970084405421e-01
+eigen value  40: 8.688659886007177313e-01
+eigen value  41: 8.755442027409859884e-01
+eigen value  42: 8.870345974034684611e-01
+eigen value  43: 8.961449459488509683e-01
+
+Fermi energy constraint residual (bisection): 0.000000000000000000e+00
+Fermi energy constraint residual (Newton-Raphson): 0.000000000000000000e+00
+Fermi energy                                     : 2.946659795147389405e-01
+Maximum residual norm among all states with occupation number greater than 1e-3: 3.768291544882274301e-07
+Fermi Energy computed: 2.946659795147389405e-01
+Time for compute rho on Device: 2.171142069999802970e-01
+compute rho, wall time: 0.260742s.
+
+number of electrons: 4.799999996743282793e+01
+***********************Self-Consistent-Field Iteration: 16 complete**********************
+Wall time for the above scf iteration: 6.192497114000000025e+00 seconds
+Number of Chebyshev filtered subspace iterations: 1
+
+************************Begin Self-Consistent-Field Iteration: 17 ***********************
+Adaptive Anderson mixing parameter for Rho: 4.751620472777477455e-01
+ANDERSON mixing, L2 norm of electron-density difference: 5.690237725814461047e-07
+ANDERSON mixing, L2 norm of Kinetic energy density difference: 3.179954520521176224e-06
+ANDERSON mixing, L2 norm of total density difference: 2.284283126753980741e-06
+density mixing, wall time: 0.684052s.
+
+Poisson solve for total electrostatic potential (rhoIn+b): Time for compute rhs: 8.612198999998099680e-03
+
+initial abs. residual: 1.114908132867941779e-08 , current abs. residual: 9.866926066170038408e-11 , nsteps: 249 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 1.284121386999999004e+00
+phiTot solve, wall time: 1.29932s.
+VEff Computation, wall time: 1.17511s.
+Beginning Chebyshev filter pass 1 for spin 1
+Hamiltonian Matrix Computation, wall time: 1.34404s.
+kPoint: 0
+upper bound of unwanted spectrum:  4.4280000000e+03
+lower bound of unwanted spectrum:  8.9614494595e-01
+Chebyshev polynomial degree: 69
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.716e-02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+L-2 Norm of residue   :
+eigen vector 0: 4.378604302938816671e-09
+eigen vector 1: 4.971295047961181006e-09
+eigen vector 2: 4.848519084746650379e-09
+eigen vector 3: 5.020328441164830208e-09
+eigen vector 4: 3.574864801454962802e-09
+eigen vector 5: 3.536818540264422245e-09
+eigen vector 6: 3.658476476747982022e-09
+eigen vector 7: 3.666762635601434870e-09
+eigen vector 8: 2.808976054905873563e-08
+eigen vector 9: 2.745628793029483012e-08
+eigen vector 10: 2.895732087366009822e-08
+eigen vector 11: 3.076554755557437300e-08
+eigen vector 12: 1.629307955795029534e-07
+eigen vector 13: 1.578087834432648490e-07
+eigen vector 14: 1.955450684818068493e-07
+eigen vector 15: 2.135588550409627947e-07
+eigen vector 16: 9.771959919498982211e-08
+eigen vector 17: 9.058415696934655207e-08
+eigen vector 18: 8.910745854165254146e-08
+eigen vector 19: 8.803644250980174491e-08
+eigen vector 20: 8.815178598169254629e-08
+eigen vector 21: 1.079371299879682186e-07
+eigen vector 22: 1.203205116026091054e-07
+eigen vector 23: 1.083408557820929633e-07
+eigen vector 24: 3.536687384117508808e-06
+eigen vector 25: 4.527465723570811822e-06
+eigen vector 26: 4.244991419151891128e-06
+eigen vector 27: 6.201226140661055405e-06
+eigen vector 28: 1.464122862312763078e-05
+eigen vector 29: 1.960576847228902750e-05
+eigen vector 30: 1.756888121625741340e-05
+eigen vector 31: 1.747070179537087435e-05
+eigen vector 32: 4.968451559803308692e-05
+eigen vector 33: 4.557300951841823834e-05
+eigen vector 34: 4.600508647744483816e-05
+eigen vector 35: 4.902820102553221782e-05
+eigen vector 36: 5.392971933025750747e-05
+eigen vector 37: 8.168492482846507043e-05
+eigen vector 38: 8.523754884453637150e-05
+eigen vector 39: 1.527292580225377645e-04
+eigen vector 40: 4.898706562405358289e-02
+eigen vector 41: 6.101271966549332709e-02
+eigen vector 42: 7.621055449578455210e-02
+eigen vector 43: 9.674152862250839924e-02
+
+eigen value   0: -1.509770896327457423e+00
+eigen value   1: -1.509733107667734053e+00
+eigen value   2: -1.509732875292049581e+00
+eigen value   3: -1.509579921733559038e+00
+eigen value   4: -1.472813317359555452e+00
+eigen value   5: -1.472266788269546378e+00
+eigen value   6: -1.472263677587103192e+00
+eigen value   7: -1.472002407272949398e+00
+eigen value   8: -5.041875348646372990e-01
+eigen value   9: -4.947600571062962804e-01
+eigen value  10: -4.947125493184092448e-01
+eigen value  11: -4.927211420709383671e-01
+eigen value  12: -4.719304414407605140e-03
+eigen value  13: -4.204902830688813688e-03
+eigen value  14: -2.537730281636432252e-03
+eigen value  15: -2.516156464751981552e-03
+eigen value  16: 8.527675998377694244e-02
+eigen value  17: 8.577983114220837091e-02
+eigen value  18: 9.017737964143093810e-02
+eigen value  19: 9.587376860015366098e-02
+eigen value  20: 9.667983209860378513e-02
+eigen value  21: 9.865891549608583888e-02
+eigen value  22: 9.920999052351521519e-02
+eigen value  23: 1.043592590045792079e-01
+eigen value  24: 4.674369444368682291e-01
+eigen value  25: 4.816264888413898659e-01
+eigen value  26: 4.817672272115725574e-01
+eigen value  27: 5.170468965067102074e-01
+eigen value  28: 5.665339086953476988e-01
+eigen value  29: 5.737801726181264161e-01
+eigen value  30: 5.754479880323482011e-01
+eigen value  31: 5.761180893700464933e-01
+eigen value  32: 6.230525245959495084e-01
+eigen value  33: 6.238373079365346907e-01
+eigen value  34: 6.251751909735211443e-01
+eigen value  35: 6.255196349005406331e-01
+eigen value  36: 6.257059470530550449e-01
+eigen value  37: 6.448243639477291289e-01
+eigen value  38: 6.456077674383238207e-01
+eigen value  39: 6.690502563264880687e-01
+eigen value  40: 8.684681194593222298e-01
+eigen value  41: 8.747854364606650890e-01
+eigen value  42: 8.867283734489376235e-01
+eigen value  43: 8.958529974995154133e-01
+
+Fermi energy constraint residual (bisection): 0.000000000000000000e+00
+Fermi energy constraint residual (Newton-Raphson): 0.000000000000000000e+00
+Fermi energy                                     : 2.944470240427722318e-01
+Maximum residual norm among all states with occupation number greater than 1e-3: 2.135588550409627947e-07
+Fermi Energy computed: 2.944470240427722318e-01
+Time for compute rho on Device: 2.173863019999942026e-01
+compute rho, wall time: 0.238829s.
+
+number of electrons: 4.799999996743251529e+01
+***********************Self-Consistent-Field Iteration: 17 complete**********************
+Wall time for the above scf iteration: 6.000537248999999740e+00 seconds
+Number of Chebyshev filtered subspace iterations: 1
+
+************************Begin Self-Consistent-Field Iteration: 18 ***********************
+Adaptive Anderson mixing parameter for Rho: 5.415267013761235759e-01
+ANDERSON mixing, L2 norm of electron-density difference: 7.785034048452889356e-08
+ANDERSON mixing, L2 norm of Kinetic energy density difference: 3.665374548428620786e-07
+ANDERSON mixing, L2 norm of total density difference: 2.649626212470734656e-07
+density mixing, wall time: 0.683565s.
+
+Poisson solve for total electrostatic potential (rhoIn+b): Time for compute rhs: 8.714131000004954331e-03
+
+initial abs. residual: 7.969149283827514939e-08 , current abs. residual: 9.705202199740925197e-11 , nsteps: 127 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 6.575562900000022637e-01
+phiTot solve, wall time: 0.67284s.
+VEff Computation, wall time: 1.17396s.
+Beginning Chebyshev filter pass 1 for spin 1
+Hamiltonian Matrix Computation, wall time: 1.34442s.
+kPoint: 0
+upper bound of unwanted spectrum:  4.4280000000e+03
+lower bound of unwanted spectrum:  8.9585299750e-01
+Chebyshev polynomial degree: 69
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.681e-02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+eigen value   0: -1.509770894359215632e+00
+eigen value   1: -1.509733105686562604e+00
+eigen value   2: -1.509732873314428625e+00
+eigen value   3: -1.509579919746527388e+00
+eigen value   4: -1.472813315838301440e+00
+eigen value   5: -1.472266786746204259e+00
+eigen value   6: -1.472263676057578907e+00
+eigen value   7: -1.472002405747678599e+00
+eigen value   8: -5.041875333689329608e-01
+eigen value   9: -4.947600547777272206e-01
+eigen value  10: -4.947125449560941246e-01
+eigen value  11: -4.927211460006155064e-01
+eigen value  12: -4.719302155154647682e-03
+eigen value  13: -4.204901557534686425e-03
+eigen value  14: -2.537728938363566483e-03
+eigen value  15: -2.516154590160910205e-03
+eigen value  16: 8.527676017986886292e-02
+eigen value  17: 8.577983111853416942e-02
+eigen value  18: 9.017738120318019579e-02
+eigen value  19: 9.587377138680522326e-02
+eigen value  20: 9.667983485928240139e-02
+eigen value  21: 9.865891503773550897e-02
+eigen value  22: 9.920999119018887591e-02
+eigen value  23: 1.043592581091346838e-01
+eigen value  24: 4.674369467441499282e-01
+eigen value  25: 4.816264954568025281e-01
+eigen value  26: 4.817672327319793002e-01
+eigen value  27: 5.170469019342347483e-01
+eigen value  28: 5.665339086647901423e-01
+eigen value  29: 5.737801736625336435e-01
+eigen value  30: 5.754479895068969064e-01
+eigen value  31: 5.761180902564527750e-01
+eigen value  32: 6.230525227687410128e-01
+eigen value  33: 6.238373080295724904e-01
+eigen value  34: 6.251751915910250812e-01
+eigen value  35: 6.255196346836270349e-01
+eigen value  36: 6.257059450600547246e-01
+eigen value  37: 6.448243628619074741e-01
+eigen value  38: 6.456077649319960088e-01
+eigen value  39: 6.690502445463119008e-01
+eigen value  40: 8.681197194091734293e-01
+eigen value  41: 8.740730622076763323e-01
+eigen value  42: 8.864523574656918425e-01
+eigen value  43: 8.955847679193520428e-01
+
+Fermi energy constraint residual (bisection): 0.000000000000000000e+00
+Fermi energy constraint residual (Newton-Raphson): 0.000000000000000000e+00
+Fermi energy                                     : 2.942458523497101242e-01
+Maximum residual norm among all states with occupation number greater than 1e-3: 0.000000000000000000e+00
+Fermi Energy computed: 2.942458523497101242e-01
+Time for compute rho on Device: 2.163852529999985563e-01
+Time for compute rho on Device: 2.595705199999542856e-02
+compute rho, wall time: 0.317175s.
+
+number of electrons: 4.799999996743293451e+01
+***********************Self-Consistent-Field Iteration: 18 complete**********************
+Wall time for the above scf iteration: 5.463264656999999858e+00 seconds
+Number of Chebyshev filtered subspace iterations: 1
+
+SCF iterations converged to the specified tolerance after: 18 iterations.
+GS Fermi energy spin up: 2.942458523497101242e-01
+
+Poisson solve for total electrostatic potential (rhoOut+b): Time for compute rhs: 8.839397999992115729e-03
+
+initial abs. residual: 6.546082516899740522e-01 , current abs. residual: 9.732054758382963925e-11 , nsteps: 882 , abs. tolerance criterion:  1.000000000000000036e-10
+
+Time for Poisson/Helmholtz problem CG iterations: 4.527222526000002745e+00
+phiTot solve, wall time: 4.53768s.
+ Printing KS eigen values (spin split if this is a spin polarized calculation ) and fractional occupancies for kPoint 0
+  
+0 : -1.509770894359215632e+00       1.000000000000000000e+00
+1 : -1.509733105686562604e+00       1.000000000000000000e+00
+2 : -1.509732873314428625e+00       1.000000000000000000e+00
+3 : -1.509579919746527388e+00       1.000000000000000000e+00
+4 : -1.472813315838301440e+00       1.000000000000000000e+00
+5 : -1.472266786746204259e+00       1.000000000000000000e+00
+6 : -1.472263676057578907e+00       1.000000000000000000e+00
+7 : -1.472002405747678599e+00       1.000000000000000000e+00
+8 : -5.041875333689329608e-01       1.000000000000000000e+00
+9 : -4.947600547777272206e-01       1.000000000000000000e+00
+10 : -4.947125449560941246e-01       1.000000000000000000e+00
+11 : -4.927211460006155064e-01       1.000000000000000000e+00
+12 : -4.719302155154647682e-03       1.000000000000000000e+00
+13 : -4.204901557534686425e-03       1.000000000000000000e+00
+14 : -2.537728938363566483e-03       1.000000000000000000e+00
+15 : -2.516154590160910205e-03       1.000000000000000000e+00
+16 : 8.527676017986886292e-02       1.000000000000000000e+00
+17 : 8.577983111853416942e-02       1.000000000000000000e+00
+18 : 9.017738120318019579e-02       1.000000000000000000e+00
+19 : 9.587377138680522326e-02       1.000000000000000000e+00
+20 : 9.667983485928240139e-02       1.000000000000000000e+00
+21 : 9.865891503773550897e-02       1.000000000000000000e+00
+22 : 9.920999119018887591e-02       1.000000000000000000e+00
+23 : 1.043592581091346838e-01       1.000000000000000000e+00
+24 : 4.674369467441499282e-01       3.143181687706791960e-48
+25 : 4.816264954568025281e-01       4.031608231913495252e-52
+26 : 4.817672327319793002e-01       3.688731840977320662e-52
+27 : 5.170469019342347483e-01       7.769888961071697332e-62
+28 : 5.665339086647901423e-01       2.075784594160589305e-75
+29 : 5.737801736625336435e-01       2.136417098287249512e-77
+30 : 5.754479895068969064e-01       7.451430607411071711e-78
+31 : 5.761180902564527750e-01       4.880286183006449891e-78
+32 : 6.230525227687410128e-01       6.536263233522022197e-91
+33 : 6.238373080295724904e-01       3.981801836950428107e-91
+34 : 6.251751915910250812e-01       1.710514109605073801e-91
+35 : 6.255196346836270349e-01       1.376110322819302421e-91
+36 : 6.257059450600547246e-01       1.223354383282845824e-91
+37 : 6.448243628619074741e-01       6.978743696667303160e-97
+38 : 6.456077649319960088e-01       4.255070272606875828e-97
+39 : 6.690502445463119008e-01       1.581734521323246132e-103
+40 : 8.681197194091734293e-01       3.968388507903455039e-158
+41 : 8.740730622076763323e-01       9.241425803736290089e-160
+42 : 8.864523574656918425e-01       3.718448808060048436e-163
+43 : 8.955847679193520428e-01       1.162882992692473319e-165
+============================================================================================================
+
+Energy computations (Hartree)
+-------------------------------------------------------------------------------
+Band energy                                         :  -2.6345013201512700e+01
+Kinetic energy plus nonlocal PSP energy             :   5.4044016810351010e+01
+Exchange energy                                     :  -2.6777015990342804e+01
+Correlation energy                                  :  -1.5320390958300898e+00
+Local PSP Electrostatic energy                      :  -1.4726889046185588e+02
+Total internal energy                               :  -1.2153392873767777e+02
+Total internal energy per atom                      :  -1.0127827394806481e+01
+-------------------------------------------------------------------------------
+Total entropic energy: 0.000000000000000000e+00
+Total free energy: -1.215339287376777690e+02
+scf solve, wall time: 149.216s.
+Total scf solve, wall time: 149.216s.
+
+------------------DFT-FE ground-state solve completed---------------------------
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.384e+02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
+| Atomic system initialization    |         1 | 5.998e-01s |  2.52e-01% |
+| Init local PSP                  |         1 | 5.365e+00s |  2.25e+00% |
+| KSDFT problem initialization    |         1 | 7.279e+01s |  3.05e+01% |
+| Nuclear self-potential solve    |         1 | 7.456e+00s |  3.13e+00% |
+| Total scf solve                 |         1 | 1.492e+02s |  6.26e+01% |
+| initialize density              |         1 | 1.644e+01s |  6.90e+00% |
++---------------------------------+-----------+------------+------------+
+
+
+
++--------------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start         | 2.384e+02s |            |
+|                                                  |            |            |
+| Section                              | no. calls |  wall time | % of total |
++--------------------------------------+-----------+------------+------------+
+| Create atom bins                     |         1 | 1.168e+01s |  4.90e+00% |
+| Hamiltonian Matrix Computation       |        22 | 2.940e+01s |  1.23e+01% |
+| Nuclear self-potential solve         |         1 | 7.456e+00s |  3.13e+00% |
+| VEff Computation                     |        18 | 2.130e+01s |  8.94e+00% |
+| compute rho                          |        18 | 4.583e+00s |  1.92e+00% |
+| density mixing                       |        18 | 8.357e+00s |  3.51e+00% |
+| image charges and k point generation |         1 | 5.811e+00s |  2.44e+00% |
+| init electronic fields               |         1 | 1.660e+01s |  6.97e+00% |
+| initialize wave functions            |         1 | 1.059e-01s | 0.000e+00% |
+| kohnShamDFTOperator init             |         1 | 4.337e-02s | 0.000e+00% |
+| locate atom nodes                    |         1 | 4.916e-02s | 0.000e+00% |
+| mesh generation                      |         1 | 2.887e-01s |  1.21e-01% |
+| moved setup                          |         1 | 2.192e+01s |  9.20e+00% |
+| phiTot solve                         |        19 | 5.519e+01s |  2.32e+01% |
+| psp init                             |         1 | 2.751e+01s |  1.15e+01% |
+| scf solve                            |         1 | 1.492e+02s |  6.26e+01% |
+| unmoved setup                        |         1 | 3.467e-01s |  1.45e-01% |
++--------------------------------------+-----------+------------+------------+
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.384e+02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+
+
++---------------------------------------------+------------+------------+
+| Total wallclock time elapsed since start    | 2.384e+02s |            |
+|                                             |            |            |
+| Section                         | no. calls |  wall time | % of total |
++---------------------------------+-----------+------------+------------+
++---------------------------------+-----------+------------+------------+
+
+=============================================================================================
+DFT-FE Program ends. Elapsed wall time since start of the program: 2.415149341040000195e+02 seconds.
+=============================================================================================

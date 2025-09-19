@@ -1,2 +1,2 @@
 # scan_stress
-Contains the data for the finite difference checks of scan stress implementation
+The tabulated data can be found [here](https://indianinstituteofscience-my.sharepoint.com/:x:/r/personal/srinibasn_iisc_ac_in/_layouts/15/Doc.aspx?sourcedoc=%7BE142E2B3-76AC-451E-B059-5F33EC24D8D7%7D&file=scanStress.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1&wdOrigin=MAIL.SHELL%2CAPPHOME-WEB.FILEBROWSER.RECENT&wdPreviousSession=4a4ad819-853a-4a8a-b384-960ae5fd1435&wdPreviousSessionSrc=AppHomeWeb&ct=1758198544066)
