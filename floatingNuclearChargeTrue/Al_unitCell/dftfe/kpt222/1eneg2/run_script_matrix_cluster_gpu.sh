@@ -2,7 +2,7 @@
 #SBATCH --job-name=Al
 #SBATCH --ntasks-per-node=8
 #SBATCH --cpus-per-task=1
-#SBATCH --nodes=1
+#SBATCH --nodes=2
 #SBATCH --time=20:00:00
 #SBATCH --gres=gpu:8
 #SBATCH --exclusive
@@ -22,6 +22,6 @@ paramFile="Al.scf.prm"
 for i in 0; do
     sed -i "s/DOMAIN[[:space:]]*VECTORS[[:space:]]*FILE[[:space:]]*=.*/DOMAIN VECTORS FILE = domainVectors_${i}.inp/" "$paramFile"
 
-    outFile="Al.scf.domVec_${i}_new_timeRevTrue.out"
+    outFile="Al.scf.domVec_${i}_groupSymmTrue.out"
     mpirun -n "$SLURM_NTASKS" /home/srinibasn/scanStress/build_highQuad/release/complex/dftfe "$paramFile" > "$outFile"
 done
